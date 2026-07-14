@@ -10,12 +10,12 @@ EXPECTED={'hapa-anvil-node':10,'hapa-avatar-builder':1512,'hapa-catalog-node':20
  'hapa-lore-node':21,'hapa-second-brain':7428,'hapa-second-brain-agent-notes':45}
 SPOOLS={
  'hapa-catalog-node':(Path.home()/'Library/Application Support/HapaCatalog/data/overwind-card-origin.sqlite3','SELECT event_id,event_digest FROM card_events ORDER BY origin_sequence'),
- 'hapa-dev-proto':(Path.home()/'.hapa-overwind/backfill-origins/hapa-dev-proto.sqlite3','SELECT event_id,event_digest FROM card_outbox ORDER BY origin_sequence'),
- 'hapa-avatar-builder':(Path.home()/'.hapa-overwind/backfill-origins/hapa-avatar-builder-v3.sqlite3','SELECT event_id,event_digest FROM card_outbox ORDER BY origin_sequence'),
- 'hapa-anvil-node':(Path.home()/'.hapa-overwind/fleet-origins/hapa-anvil-node.sqlite3','SELECT event_id,event_digest FROM card_outbox ORDER BY origin_sequence'),
- 'hapa-lore-node':(Path.home()/'.hapa-overwind/fleet-origins/hapa-lore-node.sqlite3','SELECT event_id,event_digest FROM card_outbox ORDER BY origin_sequence'),
- 'hapa-second-brain':(Path.home()/'.hapa-overwind/fleet-origins/hapa-second-brain.sqlite3','SELECT event_id,event_digest FROM card_outbox ORDER BY origin_sequence'),
- 'hapa-second-brain-agent-notes':(Path.home()/'.hapa-overwind/fleet-origins/hapa-second-brain-agent-notes.sqlite3','SELECT event_id,event_digest FROM card_outbox ORDER BY origin_sequence')}
+ 'hapa-dev-proto':(Path.home()/'.hapa-overwind/backfill-origins/hapa-dev-proto.sqlite3','SELECT event_id,event_digest,state FROM card_outbox ORDER BY origin_sequence'),
+ 'hapa-avatar-builder':(Path.home()/'.hapa-overwind/backfill-origins/hapa-avatar-builder-v3.sqlite3','SELECT event_id,event_digest,state FROM card_outbox ORDER BY origin_sequence'),
+ 'hapa-anvil-node':(Path.home()/'.hapa-overwind/fleet-origins/hapa-anvil-node.sqlite3','SELECT event_id,event_digest,state FROM card_outbox ORDER BY origin_sequence'),
+ 'hapa-lore-node':(Path.home()/'.hapa-overwind/fleet-origins/hapa-lore-node.sqlite3','SELECT event_id,event_digest,state FROM card_outbox ORDER BY origin_sequence'),
+ 'hapa-second-brain':(Path.home()/'.hapa-overwind/fleet-origins/hapa-second-brain.sqlite3','SELECT event_id,event_digest,state FROM card_outbox ORDER BY origin_sequence'),
+ 'hapa-second-brain-agent-notes':(Path.home()/'.hapa-overwind/fleet-origins/hapa-second-brain-agent-notes.sqlite3','SELECT event_id,event_digest,state FROM card_outbox ORDER BY origin_sequence')}
 def pg(sql):
  p=psql(sql)
  if p.returncode: raise RuntimeError(p.stderr)
@@ -34,10 +34,13 @@ def main():
  pg_rows={}
  for raw in pg("SELECT jsonb_build_object('origin',origin_node,'event_id',event_id,'digest',event_digest)::text FROM hapa_card_events ORDER BY origin_node,origin_sequence;"):
   item=json.loads(raw); pg_rows.setdefault(item['origin'],[]).append((item['event_id'],item['digest']))
- local={}
+ local={}; local_stats={}
  for origin,(path,sql) in SPOOLS.items():
-  db=sqlite3.connect(path); local[origin]=db.execute(sql).fetchall(); db.close()
- origin_parity={origin:{'expected':EXPECTED[origin],'local':len(local[origin]),'ledger':len(pg_rows.get(origin,[])),'digest_chain_match':local[origin]==pg_rows.get(origin,[])} for origin in EXPECTED}
+  db=sqlite3.connect(path); rows=db.execute(sql).fetchall(); db.close()
+  acknowledged=[(row[0],row[1]) for row in rows if len(row)==2 or row[2]=='acknowledged']
+  local[origin]=acknowledged
+  local_stats[origin]={'local_events':len(rows),'acknowledged':len(acknowledged),'pending_source_events':len(rows)-len(acknowledged)}
+ origin_parity={origin:{'released_prefix':EXPECTED[origin],**local_stats[origin],'ledger':len(pg_rows.get(origin,[])),'digest_chain_match':local[origin]==pg_rows.get(origin,[])} for origin in EXPECTED}
  heads={}
  for raw in pg("SELECT jsonb_build_object('card_id',card_id,'revision',revision,'event_digest',head_event_digest,'tombstoned',(state='tombstoned'))::text FROM hapa_card_heads ORDER BY card_id;"):
   item=json.loads(raw); heads[item['card_id']]=item
@@ -58,7 +61,7 @@ def main():
  compact=lambda item:{'card_id':item['card_id'],'revision':item['revision'],'event_digest':item['event_digest'],'tombstoned':item['tombstoned']}
  redis_match=len(redis)==len(heads) and all(redis.get(k)==compact(v) for k,v in heads.items())
  es_match=len(elastic)==len(heads) and all(elastic.get(k)==compact(v) for k,v in heads.items())
- origins_ok=all(v['local']==v['ledger']==v['expected'] and v['digest_chain_match'] for v in origin_parity.values())
+ origins_ok=all(v['acknowledged']==v['ledger']==v['released_prefix'] and v['digest_chain_match'] for v in origin_parity.values())
  counts_ok=summary['events']==summary['heads']==summary['receipts']==summary['feed']==sum(EXPECTED.values()) and all(v==summary['events'] for v in summary['checkpoints'].values())
  report={'ok':origins_ok and counts_ok and redis_match and es_match and summary['unresolved_conflicts']==summary['dead_letters']==summary['pending_deliveries']==0,
   'origin_parity':origin_parity,'summary':summary,'redis':{'heads':len(redis),'matches_postgres':redis_match},

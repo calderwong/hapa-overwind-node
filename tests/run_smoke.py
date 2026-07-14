@@ -88,7 +88,7 @@ def validate_card_fleet_census() -> dict:
         "avatar-builder-canonical-avatar-cards": 74,
         "dev-proto-hell-week-card-projection": 1909,
         "wiki-dev-proto-card-catalog": 1947,
-        "avatar-builder-item-cards": 1438,
+        "avatar-builder-item-cards": 1690,
         "hapacatalog-generated-commerce-products": 2021,
         "hapacatalog-governance-cards": 11,
     }
@@ -721,7 +721,7 @@ def validate_fleet_origin_adapters() -> dict:
     if proc.returncode != 0:
         raise AssertionError(f"Fleet origin adapter test failed\nSTDOUT={proc.stdout}\nSTDERR={proc.stderr}")
     result = json.loads(proc.stdout)
-    if result.get("total_events") != 7504 or not result.get("replay_idempotent") or not result.get("privacy_preserved") or not result.get("narrow_profiles_documented"):
+    if result.get("released_events") != 7504 or not result.get("replay_idempotent") or not result.get("privacy_preserved") or not result.get("narrow_profiles_documented"):
         raise AssertionError(f"Fleet origin adapter invariant failed: {result}")
     return result
 

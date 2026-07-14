@@ -478,11 +478,12 @@ def main() -> int:
             "population_equations": {
                 "avatar_shell_legacy": {
                     "canonical_avatar_cards": len(avatar_store.get("avatars", [])),
-                    "dev_proto_hell_week_cards": len(dev_parent_rows),
-                    "expected_merged": len(avatar_store.get("avatars", [])) + len(dev_parent_rows),
+                    "retired_dev_proto_hell_week_cards": len(dev_parent_rows),
+                    "historical_merged_count": len(avatar_store.get("avatars", [])) + len(dev_parent_rows),
+                    "expected_current_shell": len(avatar_store.get("avatars", [])),
                     "legacy_shell_count": int((shell.get("counts") or {}).get("avatars") or 0),
                     "matches": (
-                        len(avatar_store.get("avatars", [])) + len(dev_parent_rows)
+                        len(avatar_store.get("avatars", []))
                         == int((shell.get("counts") or {}).get("avatars") or 0)
                     ),
                 },

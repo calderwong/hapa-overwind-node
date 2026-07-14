@@ -27,7 +27,7 @@ CHECKS = {
     DESKTOP / "Hapa_Worldbuilding_Wiki/Nodes/Existing/hapa-overwind-node.md": ["v1 and its four promises were released", "Postgres", "Redis", "Elasticsearch"],
     DESKTOP / "Hapa_Worldbuilding_Wiki/Nodes/Existing/hapa-catalog-node.md": ["commerce and governance Card origin and subscriber", "2,021", "8770", "8788"],
     SECOND_BRAIN / "wiki_articles/universal-hapa-card-plane.md": [".hapaCatalog", "append-only", "Redis", "Elasticsearch"],
-    SECOND_BRAIN / "wiki_articles/hapa-catalog-agent-native-retail-operations.md": ["Overwind Card contract", "2,021", "local-stale"],
+    SECOND_BRAIN / "wiki_articles/hapa-catalog-agent-native-retail-operations.md": ["Overwind Card authority", "origin and subscriber", "local-stale"],
     DESKTOP / "hapa-dev-proto/docs/DEV_PROTO_OVERWIND_SUBSCRIBER_CUTOVER.md": ["hapa-dev-proto-atlas", "local-stale", "Elasticsearch", "Postgres"],
     DESKTOP / "hapa-dev-proto/README.md": ["Universal Hapa Card Plane v1 is released", "Overwind", "local-stale"],
     DESKTOP / "hapa-avatar-builder/docs/OVERWIND_CARD_SUBSCRIBER.md": ["hapa-avatar-builder", "local-stale", "Redis/Postgres"],

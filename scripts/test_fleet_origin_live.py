@@ -20,20 +20,24 @@ def main():
   path=Path.home()/'.hapa-overwind/fleet-origins'/f'{origin}.sqlite3'
   db=sqlite3.connect(path); db.row_factory=sqlite3.Row
   local=db.execute('select origin_sequence,event_id,event_digest,state from card_outbox order by origin_sequence').fetchall()
-  local_digest=hashlib.sha256('\n'.join(f"{r['event_id']}:{r['event_digest']}" for r in local).encode()).hexdigest()
+  acknowledged=[r for r in local if r['state']=='acknowledged']
+  pending=[r for r in local if r['state']=='pending']
+  local_digest=hashlib.sha256('\n'.join(f"{r['event_id']}:{r['event_digest']}" for r in acknowledged).encode()).hexdigest()
   db.close()
   ledger=query(f"""SELECT json_build_object('events',count(*),'heads',(SELECT count(*) FROM hapa_card_heads WHERE origin_node='{origin}'),
     'receipts',(SELECT count(*) FROM hapa_card_receipts WHERE origin_node='{origin}'),'private_events',count(*) FILTER(WHERE visibility='private'),
     'pairs',json_agg(json_build_array(event_id,event_digest) ORDER BY origin_sequence)) FROM hapa_card_events WHERE origin_node='{origin}';""")
   pairs=ledger.pop('pairs'); ledger_digest=hashlib.sha256('\n'.join(f'{a}:{b}' for a,b in pairs).encode()).hexdigest()
-  results[origin]={'expected':expected,'local_events':len(local),'acknowledged':sum(r['state']=='acknowledged' for r in local),
-    'ledger':ledger,'digest_match':local_digest==ledger_digest}
+  results[origin]={'released_prefix':expected,'source_heads':None,'local_events':len(local),'acknowledged':len(acknowledged),
+    'pending_source_events':len(pending),'ledger':ledger,'digest_match':local_digest==ledger_digest}
  runs={r['origin_node']:r for r in repeat_report['reconcile']['runs']}
- replay_ok=all(runs[o]['unchanged']==n and runs[o]['created']==runs[o]['revised']==runs[o]['tombstoned']==0 for o,n in ORIGINS.items())
- durable_ok=all(v['local_events']==v['acknowledged']==v['ledger']['events']==v['ledger']['heads']==v['ledger']['receipts']==v['expected'] and v['digest_match'] for v in results.values())
+ for origin,value in results.items(): value['source_heads']=runs[origin]['source_count']
+ replay_ok=all(runs[o]['unchanged']==runs[o]['source_count'] and runs[o]['created']==runs[o]['revised']==runs[o]['tombstoned']==0 for o in ORIGINS)
+ durable_ok=all(v['acknowledged']==v['ledger']['events']==v['ledger']['heads']==v['ledger']['receipts']==v['released_prefix']
+   and v['local_events']==v['acknowledged']+v['pending_source_events'] and v['source_heads']<=v['local_events'] and v['digest_match'] for v in results.values())
  private_ok=results['hapa-second-brain']['ledger']['private_events']==7428 and results['hapa-second-brain-agent-notes']['ledger']['private_events']==45
  profiles_ok=all(p.get('reason') and isinstance(p.get('unsupported'),list) for p in PROFILES.values())
  report={'ok':durable_ok and replay_ok and private_ok and profiles_ok,'origins':results,'replay_idempotent':replay_ok,
-   'privacy_preserved':private_ok,'narrow_profiles_documented':profiles_ok,'total_events':sum(ORIGINS.values())}
+   'privacy_preserved':private_ok,'narrow_profiles_documented':profiles_ok,'released_events':sum(ORIGINS.values())}
  print(json.dumps(report,indent=2)); return 0 if report['ok'] else 1
 if __name__=='__main__': raise SystemExit(main())

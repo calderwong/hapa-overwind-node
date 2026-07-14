@@ -166,10 +166,11 @@
       "role": "origin_author",
       "source_owner": "hapa-avatar-builder",
       "store": "/Users/calderwong/Desktop/hapa-avatar-builder/data/item-manager-store.json",
-      "record_count": 1438,
-      "stable_digest_sha256": "b2dcaffa0f0dec7a9b33a42ab84552e02769cf8df3e8ef074c420a3745a8a2a8",
+      "record_count": 1690,
+      "stable_digest_sha256": "7a6d0702db02dbec22915822d491b98fbf6cdaedbcd21ed45adc0f13bb377574",
       "schema_versions": [
-        "hapa.item-card.v1"
+        "hapa.item-card.v1",
+        "hapa.scroll-site-video-card.v1"
       ],
       "identity_fields": [
         "id"
