@@ -1,0 +1,12 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Overwind ledger-only Card mutations", "version": "1.0.0"},
+  "paths": {
+    "/v1/cards": {"post": {"summary": "Create a Card by appending card.created", "responses": {"201": {"description": "Durably appended"}, "409": {"description": "Revision or idempotency conflict"}}}},
+    "/v1/cards/{card_id}/revisions": {"post": {"summary": "Revise a Card by appending card.revised", "responses": {"201": {"description": "Durably appended"}, "409": {"description": "Revision conflict"}}}},
+    "/v1/cards/{card_id}/tombstone": {"post": {"summary": "Append a non-destructive Card tombstone", "responses": {"201": {"description": "Durably appended"}}}},
+    "/v1/cards/{card_id}/restore": {"post": {"summary": "Append restoration of a tombstoned Card", "responses": {"201": {"description": "Durably appended"}}}}
+  },
+  "x-hapa-required-request-fields": ["origin_node", "origin_sequence", "expected_revision", "idempotency_key", "actor"],
+  "x-hapa-invariants": ["All mutations append immutable events", "No HTTP DELETE or destructive replacement route", "Origin header must match origin_node"]
+}

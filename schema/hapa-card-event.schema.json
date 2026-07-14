@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hapa.local/schemas/hapa-card-event.v1.json",
+  "title": "Universal Hapa Card Event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "event_id", "event_type", "card_id", "origin", "causality", "actor", "revision", "digests", "occurred_at", "received_at", "visibility", "payload"],
+  "properties": {
+    "schema": {"const": "hapa.card.event.v1"},
+    "event_id": {"type": "string", "pattern": "^hapa-card-event:v1:[A-Za-z0-9_-]+:[0-9]{20}:[a-f0-9]{24}$"},
+    "event_type": {"enum": ["card.created", "card.revised", "card.comment.appended", "card.comment.superseded", "card.comment.moderated", "card.comment.reaction.appended", "card.relationship.appended", "card.tombstoned", "card.restored", "card.superseded", "card.merged", "card.quarantined"]},
+    "card_id": {"type": "string", "pattern": "^hapa-card:v1:[A-Za-z0-9_-]+:[A-Za-z0-9_-]+$"},
+    "origin": {
+      "type": "object", "additionalProperties": false, "required": ["node", "sequence"],
+      "properties": {"node": {"type": "string", "minLength": 1}, "sequence": {"type": "integer", "minimum": 1}}
+    },
+    "causality": {
+      "type": "object", "additionalProperties": false, "required": ["correlation_id", "causation_id", "lamport"],
+      "properties": {"correlation_id": {"type": "string", "minLength": 1}, "causation_id": {"type": ["string", "null"]}, "lamport": {"type": "integer", "minimum": 1}}
+    },
+    "actor": {
+      "type": "object", "additionalProperties": false, "required": ["id", "type"],
+      "properties": {"id": {"type": "string", "minLength": 1}, "type": {"enum": ["human", "agent", "service", "system"]}}
+    },
+    "revision": {
+      "type": "object", "additionalProperties": false, "required": ["expected", "resulting"],
+      "properties": {"expected": {"type": "integer", "minimum": 0}, "resulting": {"type": "integer", "minimum": 1}}
+    },
+    "digests": {
+      "type": "object", "additionalProperties": false, "required": ["previous_event", "content", "event"],
+      "properties": {
+        "previous_event": {"type": ["string", "null"], "pattern": "^sha256:[a-f0-9]{64}$"},
+        "content": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "event": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+      }
+    },
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "received_at": {"type": "string", "format": "date-time"},
+    "visibility": {"enum": ["private", "node", "fleet", "organization", "public"]},
+    "payload": {"type": "object"}
+  }
+}

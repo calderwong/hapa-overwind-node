@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ai.hapa.overwind</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <string>-m</string>
+    <string>hapa_overwind</string>
+    <string>serve</string>
+    <string>--host</string>
+    <string>127.0.0.1</string>
+    <string>--port</string>
+    <string>8788</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/calderwong/Library/Application Support/HapaOverwind/runtime</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HAPA_OVERWIND_HOST</key>
+    <string>127.0.0.1</string>
+    <key>HAPA_OVERWIND_PORT</key>
+    <string>8788</string>
+    <key>HAPA_OVERWIND_TOKEN_FILE</key>
+    <string>/Users/calderwong/.hapa-overwind/.node_token</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ProcessType</key>
+  <string>Interactive</string>
+  <key>StandardOutPath</key>
+  <string>/tmp/hapa-overwind-node.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/hapa-overwind-node.err.log</string>
+  <key>ThrottleInterval</key>
+  <integer>5</integer>
+</dict>
+</plist>

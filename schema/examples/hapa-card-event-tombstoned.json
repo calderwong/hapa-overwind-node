@@ -1,0 +1,34 @@
+{
+  "schema": "hapa.card.event.v1",
+  "event_id": "hapa-card-event:v1:Zml4dHVyZS1vcmlnaW4:00000000000000000005:68d9ea61d17aef4580e72c9f",
+  "event_type": "card.tombstoned",
+  "card_id": "hapa-card:v1:Zml4dHVyZS1vcmlnaW4:Y2FyZC0wMDE",
+  "origin": {
+    "node": "fixture-origin",
+    "sequence": 5
+  },
+  "causality": {
+    "correlation_id": "corr-card-001",
+    "causation_id": "hapa-card-event:v1:Zml4dHVyZS1vcmlnaW4:00000000000000000004:6095e7064c0975cc7623a2da",
+    "lamport": 5
+  },
+  "actor": {
+    "id": "fixture-agent",
+    "type": "agent"
+  },
+  "revision": {
+    "expected": 4,
+    "resulting": 5
+  },
+  "digests": {
+    "previous_event": "sha256:c06709101168f032dfa1190e7c4e076b9dbd45f7f8f837b03c4d260823295b5f",
+    "content": "sha256:5b3cfefea2c204dca1eb1eeb3c1d578378b58e2a0e6c890e59385af88a678eb4",
+    "event": "sha256:9d7a377e95075f5183fd246daa1f20b2b2a38bf27a128e4ece203f34eeeb56bc"
+  },
+  "occurred_at": "2026-07-11T00:00:00Z",
+  "received_at": "2026-07-11T00:00:00Z",
+  "visibility": "fleet",
+  "payload": {
+    "reason": "Synthetic retirement"
+  }
+}

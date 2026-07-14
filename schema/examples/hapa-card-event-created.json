@@ -1,0 +1,37 @@
+{
+  "schema": "hapa.card.event.v1",
+  "event_id": "hapa-card-event:v1:Zml4dHVyZS1vcmlnaW4:00000000000000000001:4658a39ba43f13e4d6ed0f69",
+  "event_type": "card.created",
+  "card_id": "hapa-card:v1:Zml4dHVyZS1vcmlnaW4:Y2FyZC0wMDE",
+  "origin": {
+    "node": "fixture-origin",
+    "sequence": 1
+  },
+  "causality": {
+    "correlation_id": "corr-card-001",
+    "causation_id": null,
+    "lamport": 1
+  },
+  "actor": {
+    "id": "fixture-agent",
+    "type": "agent"
+  },
+  "revision": {
+    "expected": 0,
+    "resulting": 1
+  },
+  "digests": {
+    "previous_event": null,
+    "content": "sha256:86a79a4b305de2a8a43a4a0eee0cd0c44833e27a5c3583fe43ceef8f7556ea33",
+    "event": "sha256:724b77e77eefcec351c29de3426270fe207ec7e36f2cb79f93010649a952f922"
+  },
+  "occurred_at": "2026-07-11T00:00:00Z",
+  "received_at": "2026-07-11T00:00:00Z",
+  "visibility": "fleet",
+  "payload": {
+    "card": {
+      "card_id": "hapa-card:v1:Zml4dHVyZS1vcmlnaW4:Y2FyZC0wMDE",
+      "title": "Synthetic event fixture"
+    }
+  }
+}

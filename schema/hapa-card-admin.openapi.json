@@ -1,0 +1,11 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Overwind Card sync administration and repair", "version": "1.0.0"},
+  "paths": {
+    "/v1/admin/cards/sync": {"get": {"summary": "Inspect ledger, origin/subscriber heads, lag, digest drift, missing ranges, conflicts, pending deliveries, and dead letters"}},
+    "/v1/admin/cards/repair": {"post": {"summary": "Record an idempotent replay, checkpoint repair, origin attestation, conflict resolution, or dead-letter requeue"}}
+  },
+  "x-hapa-admin-authorization": "Bearer token plus X-Hapa-Admin: true",
+  "x-hapa-repair-operations": ["replay_range", "acknowledge_subscriber", "attest_origin_range", "resolve_conflict", "requeue_dead_letter"],
+  "x-hapa-invariants": ["Admin evidence is append-only", "Ledger history is never updated or deleted", "Repairs are range- and digest-scoped", "Admin idempotency keys reject changed content"]
+}

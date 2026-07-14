@@ -1,0 +1,65 @@
+{
+  "schema": "hapa.card.conflict-truth-table.v1",
+  "scenarios": [
+    {
+      "condition": "same_event_id_same_digest",
+      "outcome": "idempotent_duplicate",
+      "projection_mutates": false
+    },
+    {
+      "condition": "same_origin_sequence_different_event",
+      "outcome": "origin_sequence_fork",
+      "projection_mutates": false
+    },
+    {
+      "condition": "expected_revision_ahead",
+      "outcome": "pending_revision_gap",
+      "projection_mutates": false
+    },
+    {
+      "condition": "expected_revision_behind",
+      "outcome": "stale_revision",
+      "projection_mutates": false
+    },
+    {
+      "condition": "previous_digest_mismatch",
+      "outcome": "forked_head",
+      "projection_mutates": false
+    },
+    {
+      "condition": "lamport_not_greater_than_head",
+      "outcome": "non_monotonic_lamport",
+      "projection_mutates": false
+    },
+    {
+      "condition": "digest_or_envelope_invalid",
+      "outcome": "invalid_event",
+      "projection_mutates": false
+    },
+    {
+      "condition": "mutation_after_tombstone",
+      "outcome": "mutation_after_tombstone",
+      "projection_mutates": false
+    },
+    {
+      "condition": "restore_without_tombstone",
+      "outcome": "restore_without_tombstone",
+      "projection_mutates": false
+    },
+    {
+      "condition": "missing_comment_parent",
+      "outcome": "pending_comment_reference",
+      "projection_mutates": false
+    },
+    {
+      "condition": "missing_relationship_endpoint",
+      "outcome": "pending_reference",
+      "projection_mutates": false
+    },
+    {
+      "condition": "parent_child_cycle",
+      "outcome": "quarantined_cycle",
+      "projection_mutates": false
+    }
+  ]
+}

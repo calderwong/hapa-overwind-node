@@ -1,0 +1,87 @@
+{
+  "schema": "hapa.productivity-metric-roots.v1",
+  "explicit_roots": [
+    {
+      "label": "hapa",
+      "path": "/Users/calderwong/Desktop/hapa",
+      "scope": "hapa_repo"
+    },
+    {
+      "label": "Hapa Worldbuilding Wiki",
+      "path": "/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki",
+      "scope": "supporting_docs"
+    },
+    {
+      "label": "Hapa Second Brain",
+      "path": "/Users/calderwong/Documents/Codex/2026-05-25/can-you-grab-my-1-amazon/hapa_second_brain",
+      "scope": "second_brain"
+    },
+    {
+      "label": "Hapa Productivity Metrics Dashboard",
+      "path": "/Users/calderwong/Documents/Codex/2026-06-29/can/work/hapa-productivity-metrics-dashboard",
+      "scope": "ecosystem_repo"
+    },
+    {
+      "label": "Hapa Avatar Pose References",
+      "path": "/Users/calderwong/Desktop/Hapa_Avatars_Pose_References",
+      "scope": "asset_root"
+    },
+    {
+      "label": "Hapa Lore Intro Video",
+      "path": "/Users/calderwong/Desktop/Hapa_Lore_Intro_Video",
+      "scope": "asset_root"
+    },
+    {
+      "label": "Hapa Sprite Development",
+      "path": "/Users/calderwong/Desktop/Hapa_Sprite_Development",
+      "scope": "asset_root"
+    },
+    {
+      "label": "Hapa Song Lyrics",
+      "path": "/Users/calderwong/Desktop/Hapa Song Lyrics",
+      "scope": "asset_root"
+    }
+  ],
+  "repository_discovery": {
+    "parent": "/Users/calderwong/Desktop",
+    "name_contains": "hapa",
+    "required_markers": [
+      "AGENTS.md",
+      "README.md",
+      "package.json",
+      "pyproject.toml"
+    ],
+    "scope": "ecosystem_repo"
+  },
+  "exclude_directory_names": [
+    ".git",
+    ".hg",
+    ".svn",
+    ".cache",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".next",
+    ".turbo",
+    ".venv",
+    "venv",
+    "env",
+    "__pycache__",
+    "node_modules",
+    "Pods",
+    "DerivedData",
+    "Library",
+    "build",
+    "dist",
+    "target",
+    "coverage",
+    ".expo",
+    ".gradle"
+  ],
+  "exclude_root_suffixes": [
+    ".app",
+    ".xcarchive",
+    ".dSYM"
+  ],
+  "max_text_file_bytes": 4194304
+}

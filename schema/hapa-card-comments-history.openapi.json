@@ -1,0 +1,12 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Overwind Card comments and temporal history", "version": "1.0.0"},
+  "paths": {
+    "/v1/cards/{card_id}/comments": {"get": {"summary": "Read the comment projection at a stable watermark"}, "post": {"summary": "Append comment, edit/supersession, moderation/redaction, or reaction event"}},
+    "/v1/cards/{card_id}/history": {"get": {"summary": "Read stable paginated immutable event history"}},
+    "/v1/cards/{card_id}/revisions": {"get": {"summary": "Read attributed Card stream revisions"}},
+    "/v1/cards/{card_id}/as-of": {"get": {"summary": "Reconstruct Card, state, comments, visibility, and reactions at an event or time"}}
+  },
+  "x-hapa-comment-operations": ["append", "edit", "moderate", "react"],
+  "x-hapa-invariants": ["Original comment events are immutable", "Edits append supersession events", "Moderation and redaction append events", "History count and digest do not shrink on rebuild"]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "hapa.card.envelope.v1",
+  "card_id": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8:Y2FyZC0wMDE",
+  "identity": {
+    "global_id": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8:Y2FyZC0wMDE",
+    "origin_node": "hapa-dev-proto",
+    "origin_local_id": "card-001",
+    "aliases": [
+      "hapa-native:v1:aGFwYS1kZXYtcHJvdG8:Y2FyZC0wMDE",
+      "legacy:dev-proto:card-001"
+    ]
+  },
+  "card_type": "dev-proto_card",
+  "title": "Synthetic dev-proto Card",
+  "summary": "Cross-node contract fixture with no private source data.",
+  "owner": "fixture-owner",
+  "actor": "fixture-generator",
+  "truth": {
+    "state": "origin-acknowledged",
+    "record_owner": "hapa-dev-proto"
+  },
+  "visibility": "fleet",
+  "revision": {
+    "number": 1,
+    "event_id": "evt-dev-proto-001"
+  },
+  "provenance": {
+    "created_by_node": "hapa-dev-proto",
+    "source_schema": "hapa.dev-proto.card-index.v1",
+    "source_ref": "fixture://dev-proto/card-001"
+  },
+  "timestamps": {
+    "origin_created_at": "2026-07-11T00:00:00Z",
+    "origin_updated_at": "2026-07-11T00:00:00Z",
+    "acknowledged_at": "2026-07-11T00:00:00Z"
+  },
+  "content": {
+    "authoritative": {
+      "cardId": "card-001",
+      "phase": "forge",
+      "status": "candidate"
+    },
+    "digest": "sha256:0124ecc8259f7a2d9d335bf2317600fb57084e9b10506e7fbd0f82ffd1581dfa"
+  },
+  "projections": {
+    "search": {
+      "title_sort": "synthetic dev-proto card"
+    }
+  },
+  "derived": {
+    "fixture": true,
+    "origin_family": "dev-proto"
+  }
+}

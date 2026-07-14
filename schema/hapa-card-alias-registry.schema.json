@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hapa.local/schemas/hapa-card-alias-registry.v1.json",
+  "title": "Hapa Card Alias Registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "description", "records", "aliases"],
+  "properties": {
+    "schema": {"const": "hapa.card.alias-registry.v1"},
+    "description": {"type": "string"},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["card_id", "origin_node", "origin_local_id", "aliases", "fixture"],
+        "properties": {
+          "card_id": {"type": "string"},
+          "origin_node": {"type": "string"},
+          "origin_local_id": {"type": "string"},
+          "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "fixture": {"type": "string"}
+        }
+      }
+    },
+    "aliases": {"type": "object", "additionalProperties": {"type": "string"}}
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hapa.local/schemas/hapa-card-envelope.v1.json",
+  "title": "Universal Hapa Card Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "card_id", "identity", "card_type", "title", "summary", "owner", "actor", "truth", "visibility", "revision", "provenance", "timestamps", "content", "projections", "derived"],
+  "properties": {
+    "schema": {"const": "hapa.card.envelope.v1"},
+    "card_id": {"type": "string", "pattern": "^hapa-card:v1:[A-Za-z0-9_-]+:[A-Za-z0-9_-]+$"},
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["global_id", "origin_node", "origin_local_id", "aliases"],
+      "properties": {
+        "global_id": {"type": "string", "pattern": "^hapa-card:v1:[A-Za-z0-9_-]+:[A-Za-z0-9_-]+$"},
+        "origin_node": {"type": "string", "minLength": 1},
+        "origin_local_id": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+      }
+    },
+    "card_type": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "summary": {"type": "string"},
+    "owner": {"type": "string", "minLength": 1},
+    "actor": {"type": "string", "minLength": 1},
+    "truth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "record_owner"],
+      "properties": {
+        "state": {"type": "string", "enum": ["origin-authored", "origin-acknowledged", "subscriber-consistent", "quarantined", "tombstoned"]},
+        "record_owner": {"type": "string", "minLength": 1}
+      }
+    },
+    "visibility": {"type": "string", "enum": ["private", "node", "fleet", "organization", "public"]},
+    "revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "event_id"],
+      "properties": {
+        "number": {"type": "integer", "minimum": 1},
+        "event_id": {"type": ["string", "null"]},
+        "previous_event_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_by_node", "source_schema", "source_ref"],
+      "properties": {
+        "created_by_node": {"type": "string", "minLength": 1},
+        "source_schema": {"type": "string", "minLength": 1},
+        "source_ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin_created_at", "origin_updated_at", "acknowledged_at"],
+      "properties": {
+        "origin_created_at": {"type": "string", "format": "date-time"},
+        "origin_updated_at": {"type": "string", "format": "date-time"},
+        "acknowledged_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authoritative", "digest"],
+      "properties": {
+        "authoritative": {"type": "object"},
+        "digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+      }
+    },
+    "projections": {"type": "object", "description": "Rebuildable subscriber/search/cache fields; never origin truth."},
+    "derived": {"type": "object", "description": "Computed annotations with no claim of origin authorship."}
+  }
+}

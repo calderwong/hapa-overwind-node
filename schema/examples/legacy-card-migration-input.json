@@ -1,0 +1,49 @@
+{
+  "records": [
+    {
+      "source_node": "legacy-node-a",
+      "source_local_id": "card-001",
+      "source_schema": "legacy.cards.v1",
+      "source_ref": "fixture://legacy-node-a/card-001/v1",
+      "observed_at": "2026-01-01T00:00:00Z",
+      "aliases": ["legacy:shared", "legacy:a:card-001"],
+      "snapshot": {"id": "card-001", "title": "Legacy A v1", "body": "first observation"}
+    },
+    {
+      "source_node": "legacy-node-a",
+      "source_local_id": "card-001",
+      "source_schema": "legacy.cards.v1",
+      "source_ref": "fixture://legacy-node-a/card-001/v2",
+      "observed_at": "2026-02-01T00:00:00Z",
+      "aliases": ["legacy:shared", "legacy:a:card-001"],
+      "snapshot": {"id": "card-001", "title": "Legacy A v2", "body": "second observation"}
+    },
+    {
+      "source_node": "legacy-node-b",
+      "source_local_id": "card-001",
+      "source_schema": "legacy.cards.v2",
+      "source_ref": "fixture://legacy-node-b/card-001",
+      "observed_at": "2026-01-15T00:00:00Z",
+      "aliases": ["legacy:shared", "legacy:b:card-001"],
+      "snapshot": {"cardId": "card-001", "title": "Legacy B"}
+    },
+    {
+      "source_node": "legacy-node-c",
+      "source_local_id": "card-002",
+      "source_schema": "legacy.cards.v1",
+      "source_ref": "fixture://legacy-node-c/card-002",
+      "observed_at": "2026-03-01T00:00:00Z",
+      "aliases": ["legacy:c:card-002"],
+      "snapshot": {"id": "card-002", "title": "Legacy C"}
+    },
+    {
+      "source_node": "legacy-node-c",
+      "source_local_id": "card-002",
+      "source_schema": "legacy.cards.v1",
+      "source_ref": "fixture://legacy-node-c/card-002",
+      "observed_at": "2026-03-02T00:00:00Z",
+      "aliases": ["legacy:c:card-002"],
+      "snapshot": {"id": "card-002", "title": "Legacy C"}
+    }
+  ]
+}

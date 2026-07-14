@@ -1,0 +1,51 @@
+{
+  "schema": "hapa.overwind.fleet-origin-profiles.v1",
+  "profiles": {
+    "hapa-anvil-node": {
+      "mode": "read_only_snapshot_to_immutable_events",
+      "source": "SQLite cards",
+      "events": ["card.created", "card.revised", "card.tombstoned"],
+      "unsupported": ["comment", "relate"],
+      "visibility": "node",
+      "reason": "Anvil exposes create/update/delete Card rows but no native comments or relationship mutation log."
+    },
+    "hapa-lore-node": {
+      "mode": "read_only_snapshot_to_immutable_events",
+      "source": "SQLite lore_entries",
+      "events": ["card.created", "card.revised", "card.tombstoned"],
+      "unsupported": ["comment", "relate"],
+      "visibility": "node",
+      "reason": "Lore references remain authoritative entry metadata; the source has no comment/edge operation log."
+    },
+    "hapa-second-brain": {
+      "mode": "read_only_snapshot_to_immutable_events",
+      "source": "SQLite hapa_turn_cards and turn_wisdom_cards",
+      "events": ["card.created", "card.revised", "card.tombstoned"],
+      "unsupported": ["comment", "relate"],
+      "visibility": "private",
+      "reason": "Turn and wisdom tables are replaceable derived views; Overwind supplies immutable history without taking source ownership."
+    },
+    "hapa-second-brain-agent-notes": {
+      "mode": "read_only_private_snapshot_to_immutable_events",
+      "source": "SQLite agent_notes",
+      "events": ["card.created", "card.revised", "card.tombstoned"],
+      "unsupported": ["comment", "relate"],
+      "visibility": "private",
+      "reason": "Agent notes are attributed private memory records, not a collaborative Card editing surface."
+    },
+    "hapa-worldbuilding-wiki": {
+      "mode": "read_only_content_projection",
+      "events": [],
+      "unsupported": ["create", "revise", "comment", "relate", "tombstone"],
+      "visibility": "source-defined",
+      "reason": "Wiki Markdown has no Universal Card mutation identity; it remains an Overwind content/wiki projection, not Card history."
+    },
+    "hapa-agent-registry-node": {
+      "mode": "read_only_registry_projection",
+      "events": [],
+      "unsupported": ["create", "revise", "comment", "relate", "tombstone"],
+      "visibility": "node",
+      "reason": "The registry owns agent identities and registry events, not agent-authored Universal Cards."
+    }
+  }
+}

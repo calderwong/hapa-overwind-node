@@ -1,0 +1,92 @@
+{
+  "node_type": "hapa-overwind-node",
+  "node_id": "hapa-overwind-node",
+  "display_name": "Hapa Overwind",
+  "description": "Local Hapa subscriber-truth, retrieval, projection, and realtime delivery over-layer. Origin nodes retain authoring custody; acknowledged fleet state is held in the Overwind data plane and served through explicit consistency metadata.",
+  "service_contract": "hapa.overwind.service.v1",
+  "subscriber_truth_contract": "hapa.overwind.card-subscriber-truth.v1",
+  "default_port": 8788,
+  "auth_type": "loopback_bearer",
+  "launch_config": {
+    "command": "scripts/launch_hapa_overwind.sh",
+    "cwd": "/Users/calderwong/Desktop/hapa-overwind-node"
+  },
+  "runtime": {
+    "state_root": "${HAPA_OVERWIND_DATA_DIR:-/Users/calderwong/.hapa-overwind}",
+    "installed_code_root": "/Users/calderwong/Library/Application Support/HapaOverwind/runtime",
+    "token_file": "${HAPA_OVERWIND_TOKEN_FILE:-/Users/calderwong/.hapa-overwind/.node_token}",
+    "bind_policy": "loopback_default",
+    "source_path": "/Users/calderwong/Desktop/hapa-overwind-node"
+  },
+  "endpoints": {
+    "liveness": "/health",
+    "readiness": "/ready",
+    "capabilities": "/capabilities",
+    "sync_status": "/v1/sync/status",
+    "telemetry": "/v1/admin/telemetry"
+  },
+  "capabilities": [
+    "subscriber-truth-contract",
+    "universal-card-envelope-v1",
+    "universal-card-event-lineage-v1",
+    "immutable-postgres-card-ledger-v1",
+    "card-ledger-integrity-and-legacy-migration-v1",
+    "authenticated-card-ingress-v1",
+    "transactional-card-outbox-relay-v1",
+    "redis-card-hot-stream-plane-v1",
+    "elasticsearch-card-search-index-v1",
+    "origin-card-outbox-adapter-sdk-v1",
+    "dev-proto-atlas-card-producer-v1",
+    "dev-proto-overlay-replay-parity-v1",
+    "lance-card-plane-adapter-v1",
+    "avatar-builder-card-origin-history-v1",
+    "avatar-builder-service-identity-security-v1",
+    "hapa-catalog-append-only-card-origin-v1",
+    "fleet-anvil-lore-second-brain-agent-card-origins-v1",
+    "fleet-card-backfill-reconciliation-v1",
+    "card-snapshot-delta-subscriptions-v1",
+    "card-read-search-sort-facets-v1",
+    "card-create-revise-tombstone-restore-v1",
+    "card-comments-history-asof-v1",
+    "card-parent-child-lineage-v1",
+    "card-sync-admin-repair-v1",
+    "card-http-client-sdk-v1",
+    "card-operator-cli-v1",
+    "card-console-ui-v1",
+    "card-agent-mcp-tools-v1",
+    "postgres-projection",
+    "elasticsearch-retrieval",
+    "redis-hot-pool",
+    "second-brain-mirror",
+    "productivity-metrics",
+    "api",
+    "cli",
+    "dashboard"
+  ],
+  "parity": {
+    "api": true,
+    "cli": true,
+    "dashboard": true,
+    "sdk": true,
+    "agent_tools": true,
+    "mcp": true,
+    "tests": true,
+    "kanban": true
+  },
+  "parity_scope": "universal_hapa_card_plane_v1",
+  "universal_card_plane": {
+    "status": "released",
+    "release_gate": "ow-card-036-four-promise-release-gate",
+    "released_at": "2026-07-11",
+    "release_evidence": "docs/UNIVERSAL_HAPA_CARD_PLANE_V1_RELEASE.md",
+    "surfaces": {
+      "ledger": ["ow-card-003-event-lineage-conflict-contract", "ow-card-004-postgres-immutable-ledger", "ow-card-005-ledger-integrity-and-alias-migration"],
+      "ingress_and_sdk": ["ow-card-006-ingress-ack-idempotency-api", "ow-card-007-origin-outbox-adapter-sdk"],
+      "fleet_adapters": ["ow-card-008-dev-proto-atlas-producer", "ow-card-009-dev-proto-overlay-replay-parity", "ow-card-010-lance-card-plane-adapter", "ow-card-011-avatar-builder-producer-history", "ow-card-012-avatar-card-split-brain-security", "ow-card-013-hapacatalog-append-only-adapter", "ow-card-014-anvil-lore-second-brain-agent-adapters", "ow-card-015-fleet-backfill-reconciliation"],
+      "serving": ["ow-card-017-transactional-outbox-relay", "ow-card-018-redis-card-hot-stream-plane", "ow-card-019-elasticsearch-card-index", "ow-card-020-snapshot-delta-subscriptions"],
+      "operations": ["ow-card-021-read-search-sort-facets-api", "ow-card-022-append-revise-tombstone-api", "ow-card-023-comments-history-asof-api", "ow-card-024-parent-child-lineage-api", "ow-card-025-sync-admin-repair-api", "ow-card-026-cli-ui-sdk-mcp-parity"],
+      "cutovers_and_release": ["ow-card-027-dev-proto-atlas-subscriber-cutover", "ow-card-028-avatar-builder-subscriber-cutover", "ow-card-029-hapacatalog-subscriber-cutover", "ow-card-030-lance-and-fleet-subscriber-cutover", "ow-card-031-auth-privacy-publication-hardening", "ow-card-032-card-slo-drift-observability", "ow-card-033-multi-origin-convergence-chaos", "ow-card-034-ledger-backup-replay-dr", "ow-card-035-docs-registry-flow-parity", "ow-card-036-four-promise-release-gate"]
+    }
+  },
+  "board": "hapa-app-hapa-overwind-node"
+}

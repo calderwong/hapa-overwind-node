@@ -1,0 +1,18 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Overwind Universal Card Reads", "version": "1.0.0" },
+  "paths": {
+    "/v1/cards/{card_id}": { "get": { "summary": "Get one authoritative Card envelope with consistency metadata", "description": "Returns both the optimized read document in card and the complete canonical hapa.card.envelope.v1 in envelope so subscribers can hydrate authoritative content without consulting an origin-local store.", "parameters": [{ "name": "card_id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "Optimized Card document plus complete canonical envelope" }, "404": { "description": "Not found" } } } },
+    "/v1/cards": { "get": { "summary": "List Cards with stable cursor, sort, filters, and global facets", "responses": { "200": { "description": "Card page" } } } },
+    "/v1/cards/search": { "get": { "summary": "Search Cards using Elasticsearch with authoritative Postgres fallback", "parameters": [
+      { "name": "q", "in": "query", "schema": { "type": "string" } }, { "name": "ids", "in": "query", "schema": { "type": "string" } },
+      { "name": "types", "in": "query", "schema": { "type": "string" } }, { "name": "sources", "in": "query", "schema": { "type": "string" } },
+      { "name": "owners", "in": "query", "schema": { "type": "string" } }, { "name": "actors", "in": "query", "schema": { "type": "string" } },
+      { "name": "statuses", "in": "query", "schema": { "type": "string" } }, { "name": "tags", "in": "query", "schema": { "type": "string" } },
+      { "name": "updated_from", "in": "query", "schema": { "type": "string", "format": "date-time" } }, { "name": "updated_to", "in": "query", "schema": { "type": "string", "format": "date-time" } },
+      { "name": "parent_id", "in": "query", "schema": { "type": "string" } }, { "name": "ancestor_id", "in": "query", "schema": { "type": "string" } },
+      { "name": "sort", "in": "query", "schema": { "type": "string" } }, { "name": "cursor", "in": "query", "schema": { "type": "string" } },
+      { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 200 } }
+    ], "responses": { "200": { "description": "Search page" }, "400": { "description": "Invalid query/cursor" } } } }
+  }
+}

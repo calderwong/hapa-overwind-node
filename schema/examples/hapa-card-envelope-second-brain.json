@@ -1,0 +1,54 @@
+{
+  "schema": "hapa.card.envelope.v1",
+  "card_id": "hapa-card:v1:aGFwYS1zZWNvbmQtYnJhaW4:Y2FyZC0wMDE",
+  "identity": {
+    "global_id": "hapa-card:v1:aGFwYS1zZWNvbmQtYnJhaW4:Y2FyZC0wMDE",
+    "origin_node": "hapa-second-brain",
+    "origin_local_id": "card-001",
+    "aliases": [
+      "hapa-native:v1:aGFwYS1zZWNvbmQtYnJhaW4:Y2FyZC0wMDE",
+      "legacy:second-brain:card-001"
+    ]
+  },
+  "card_type": "second-brain_card",
+  "title": "Synthetic second-brain Card",
+  "summary": "Cross-node contract fixture with no private source data.",
+  "owner": "fixture-owner",
+  "actor": "fixture-generator",
+  "truth": {
+    "state": "origin-acknowledged",
+    "record_owner": "hapa-second-brain"
+  },
+  "visibility": "fleet",
+  "revision": {
+    "number": 1,
+    "event_id": "evt-second-brain-001"
+  },
+  "provenance": {
+    "created_by_node": "hapa-second-brain",
+    "source_schema": "hapa.turn-card.v1",
+    "source_ref": "fixture://second-brain/card-001"
+  },
+  "timestamps": {
+    "origin_created_at": "2026-07-11T00:00:00Z",
+    "origin_updated_at": "2026-07-11T00:00:00Z",
+    "acknowledged_at": "2026-07-11T00:00:00Z"
+  },
+  "content": {
+    "authoritative": {
+      "card_id": "card-001",
+      "turn_id": "turn-synthetic",
+      "card_type": "lesson"
+    },
+    "digest": "sha256:4fb0f11415d75a89972b32d66f04e0d10e37397729eca49126f0065fe619f2f3"
+  },
+  "projections": {
+    "search": {
+      "title_sort": "synthetic second-brain card"
+    }
+  },
+  "derived": {
+    "fixture": true,
+    "origin_family": "second-brain"
+  }
+}

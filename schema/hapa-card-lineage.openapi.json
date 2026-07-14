@@ -1,0 +1,10 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Overwind Card relationship and lineage graph", "version": "1.0.0"},
+  "paths": {
+    "/v1/cards/{card_id}/relationships": {"post": {"summary": "Append an add or tombstone relationship event"}},
+    "/v1/cards/{card_id}/lineage": {"get": {"summary": "Return deterministic parents, children, ancestors, descendants, roots, relationships, and causal event lineage"}}
+  },
+  "x-hapa-relationship-types": ["parent_of", "related_to", "derived_from", "references", "supersedes"],
+  "x-hapa-invariants": ["Relationship source equals event Card", "Both Cards must exist", "Parent cycles are rejected", "Tombstoned edges remain queryable historically"]
+}

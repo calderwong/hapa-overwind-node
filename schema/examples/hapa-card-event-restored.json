@@ -1,0 +1,34 @@
+{
+  "schema": "hapa.card.event.v1",
+  "event_id": "hapa-card-event:v1:Zml4dHVyZS1vcmlnaW4:00000000000000000006:665508f5bc921f29ac4dc331",
+  "event_type": "card.restored",
+  "card_id": "hapa-card:v1:Zml4dHVyZS1vcmlnaW4:Y2FyZC0wMDE",
+  "origin": {
+    "node": "fixture-origin",
+    "sequence": 6
+  },
+  "causality": {
+    "correlation_id": "corr-card-001",
+    "causation_id": "hapa-card-event:v1:Zml4dHVyZS1vcmlnaW4:00000000000000000005:68d9ea61d17aef4580e72c9f",
+    "lamport": 6
+  },
+  "actor": {
+    "id": "fixture-agent",
+    "type": "agent"
+  },
+  "revision": {
+    "expected": 5,
+    "resulting": 6
+  },
+  "digests": {
+    "previous_event": "sha256:9d7a377e95075f5183fd246daa1f20b2b2a38bf27a128e4ece203f34eeeb56bc",
+    "content": "sha256:dc27ff63466f184007a55c736395301c53032b12eb0473550449223800766b1b",
+    "event": "sha256:7fc5779066234502ccaed449916d85d0f2d782ea05c3a27ec5d7bf651b21c9eb"
+  },
+  "occurred_at": "2026-07-11T00:00:00Z",
+  "received_at": "2026-07-11T00:00:00Z",
+  "visibility": "fleet",
+  "payload": {
+    "reason": "Synthetic restoration"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "hapa.card.envelope.v1",
+  "card_id": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8tYXRsYXM:Y2FyZC0wMDE",
+  "identity": {
+    "global_id": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8tYXRsYXM:Y2FyZC0wMDE",
+    "origin_node": "hapa-dev-proto-atlas",
+    "origin_local_id": "card-001",
+    "aliases": [
+      "hapa-native:v1:aGFwYS1kZXYtcHJvdG8tYXRsYXM:Y2FyZC0wMDE",
+      "legacy:atlas:card-001"
+    ]
+  },
+  "card_type": "atlas_card",
+  "title": "Synthetic atlas Card",
+  "summary": "Cross-node contract fixture with no private source data.",
+  "owner": "fixture-owner",
+  "actor": "fixture-generator",
+  "truth": {
+    "state": "origin-acknowledged",
+    "record_owner": "hapa-dev-proto-atlas"
+  },
+  "visibility": "fleet",
+  "revision": {
+    "number": 1,
+    "event_id": "evt-atlas-001"
+  },
+  "provenance": {
+    "created_by_node": "hapa-dev-proto-atlas",
+    "source_schema": "hapa.atlas.card.v1",
+    "source_ref": "fixture://atlas/card-001"
+  },
+  "timestamps": {
+    "origin_created_at": "2026-07-11T00:00:00Z",
+    "origin_updated_at": "2026-07-11T00:00:00Z",
+    "acknowledged_at": "2026-07-11T00:00:00Z"
+  },
+  "content": {
+    "authoritative": {
+      "card_id": "card-001",
+      "atlasPath": [
+        "systems",
+        "memory"
+      ]
+    },
+    "digest": "sha256:d97b272d6d420a6c14b310175b28b2adc16b53fcdf0e187d7127e8b7b54e7883"
+  },
+  "projections": {
+    "search": {
+      "title_sort": "synthetic atlas card"
+    }
+  },
+  "derived": {
+    "fixture": true,
+    "origin_family": "atlas"
+  }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>ai.hapa.overwind-card-backup</string>
+  <key>ProgramArguments</key><array><string>/usr/bin/python3</string><string>/Users/calderwong/Library/Application Support/HapaOverwind/runtime/scripts/backup_card_ledger.py</string><string>create</string><string>--retention-days</string><string>14</string></array>
+  <key>StartInterval</key><integer>900</integer>
+  <key>RunAtLoad</key><true/>
+  <key>WorkingDirectory</key><string>/Users/calderwong/Library/Application Support/HapaOverwind/runtime</string>
+  <key>StandardOutPath</key><string>/Users/calderwong/.hapa-overwind/logs/card-backup.stdout.log</string>
+  <key>StandardErrorPath</key><string>/Users/calderwong/.hapa-overwind/logs/card-backup.stderr.log</string>
+</dict></plist>

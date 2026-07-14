@@ -1,0 +1,54 @@
+{
+  "schema": "hapa.card.envelope.v1",
+  "card_id": "hapa-card:v1:aGFwYS1hbnZpbC1ub2Rl:Y2FyZC0wMDE",
+  "identity": {
+    "global_id": "hapa-card:v1:aGFwYS1hbnZpbC1ub2Rl:Y2FyZC0wMDE",
+    "origin_node": "hapa-anvil-node",
+    "origin_local_id": "card-001",
+    "aliases": [
+      "hapa-native:v1:aGFwYS1hbnZpbC1ub2Rl:Y2FyZC0wMDE",
+      "legacy:anvil:card-001"
+    ]
+  },
+  "card_type": "anvil_card",
+  "title": "Synthetic anvil Card",
+  "summary": "Cross-node contract fixture with no private source data.",
+  "owner": "fixture-owner",
+  "actor": "fixture-generator",
+  "truth": {
+    "state": "origin-acknowledged",
+    "record_owner": "hapa-anvil-node"
+  },
+  "visibility": "fleet",
+  "revision": {
+    "number": 1,
+    "event_id": "evt-anvil-001"
+  },
+  "provenance": {
+    "created_by_node": "hapa-anvil-node",
+    "source_schema": "hapa.anvil.card.v1",
+    "source_ref": "fixture://anvil/card-001"
+  },
+  "timestamps": {
+    "origin_created_at": "2026-07-11T00:00:00Z",
+    "origin_updated_at": "2026-07-11T00:00:00Z",
+    "acknowledged_at": "2026-07-11T00:00:00Z"
+  },
+  "content": {
+    "authoritative": {
+      "id": "card-001",
+      "forgeState": "unrated",
+      "criteria": []
+    },
+    "digest": "sha256:00539df5eaee45e27e9ac38bbb6a516b8425f95a947975f3413acefa80c40cec"
+  },
+  "projections": {
+    "search": {
+      "title_sort": "synthetic anvil card"
+    }
+  },
+  "derived": {
+    "fixture": true,
+    "origin_family": "anvil"
+  }
+}

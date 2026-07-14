@@ -1,0 +1,35 @@
+{
+  "schema": "hapa.card.event.v1",
+  "event_id": "hapa-card-event:v1:Zml4dHVyZS1vcmlnaW4:00000000000000000008:f9d75518e609cb510be51907",
+  "event_type": "card.quarantined",
+  "card_id": "hapa-card:v1:Zml4dHVyZS1vcmlnaW4:Y2FyZC0wMDE",
+  "origin": {
+    "node": "fixture-origin",
+    "sequence": 8
+  },
+  "causality": {
+    "correlation_id": "corr-card-001",
+    "causation_id": "hapa-card-event:v1:Zml4dHVyZS1vcmlnaW4:00000000000000000001:4658a39ba43f13e4d6ed0f69",
+    "lamport": 8
+  },
+  "actor": {
+    "id": "fixture-agent",
+    "type": "agent"
+  },
+  "revision": {
+    "expected": 1,
+    "resulting": 2
+  },
+  "digests": {
+    "previous_event": "sha256:724b77e77eefcec351c29de3426270fe207ec7e36f2cb79f93010649a952f922",
+    "content": "sha256:708e42d8bdfd0cc875f510ae0925c69195920d77b902747d5760cba69e3f0104",
+    "event": "sha256:23b62d3099e0edf08c8638992b2bf8d12c39337948ec61494e11ef7067f02343"
+  },
+  "occurred_at": "2026-07-11T00:00:00Z",
+  "received_at": "2026-07-11T00:00:00Z",
+  "visibility": "fleet",
+  "payload": {
+    "reason_code": "fixture_fork",
+    "evidence_ref": "fixture://fork-evidence"
+  }
+}

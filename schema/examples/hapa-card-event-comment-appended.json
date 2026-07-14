@@ -1,0 +1,36 @@
+{
+  "schema": "hapa.card.event.v1",
+  "event_id": "hapa-card-event:v1:Zml4dHVyZS1vcmlnaW4:00000000000000000003:ddb615cdd3989cec0f2fd9f1",
+  "event_type": "card.comment.appended",
+  "card_id": "hapa-card:v1:Zml4dHVyZS1vcmlnaW4:Y2FyZC0wMDE",
+  "origin": {
+    "node": "fixture-origin",
+    "sequence": 3
+  },
+  "causality": {
+    "correlation_id": "corr-card-001",
+    "causation_id": "hapa-card-event:v1:Zml4dHVyZS1vcmlnaW4:00000000000000000002:5b585fea3fc76ce22cd0645e",
+    "lamport": 3
+  },
+  "actor": {
+    "id": "fixture-agent",
+    "type": "agent"
+  },
+  "revision": {
+    "expected": 2,
+    "resulting": 3
+  },
+  "digests": {
+    "previous_event": "sha256:97c69f95a9ded879af42036b6e2f53688ec733827a4187ffd8c4d769db15ca65",
+    "content": "sha256:77e27845bd485a99eee5c0730ee251eee5a143527944479e1c09a7bcca8ba562",
+    "event": "sha256:55653c99b62c307558b7cab334c688c6d29b14b2acbf247e16b704021f5f3b9a"
+  },
+  "occurred_at": "2026-07-11T00:00:00Z",
+  "received_at": "2026-07-11T00:00:00Z",
+  "visibility": "fleet",
+  "payload": {
+    "comment_id": "comment-001",
+    "body": "Append-only comment",
+    "reply_to_comment_id": null
+  }
+}

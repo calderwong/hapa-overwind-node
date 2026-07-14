@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hapa.local/schemas/hapa-card-subscriber-read-envelope.v1.json",
+  "title": "Hapa Card subscriber read envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "card", "consistency"],
+  "properties": {
+    "schema": {
+      "const": "hapa.card.subscriber-read-envelope.v1"
+    },
+    "card": {
+      "type": ["object", "null"]
+    },
+    "consistency": {
+      "$ref": "#/$defs/consistency"
+    }
+  },
+  "$defs": {
+    "watermark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sequence"],
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_id": {
+          "type": ["string", "null"]
+        },
+        "recorded_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      }
+    },
+    "originWatermark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin_node", "sequence"],
+      "properties": {
+        "origin_node": { "type": "string", "minLength": 1 },
+        "sequence": { "type": "integer", "minimum": 0 },
+        "event_id": { "type": ["string", "null"] },
+        "recorded_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["used", "mode", "reason", "max_age_seconds"],
+      "properties": {
+        "used": { "type": "boolean" },
+        "mode": {
+          "enum": ["none", "postgres", "local_snapshot"]
+        },
+        "reason": { "type": ["string", "null"] },
+        "max_age_seconds": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "consistency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "as_of",
+        "origin_watermark",
+        "projection_watermark",
+        "state",
+        "authoritative_backend",
+        "served_by",
+        "fallback"
+      ],
+      "properties": {
+        "as_of": { "type": "string", "format": "date-time" },
+        "origin_watermark": { "$ref": "#/$defs/originWatermark" },
+        "projection_watermark": { "$ref": "#/$defs/watermark" },
+        "state": {
+          "enum": ["consistent", "catching_up", "degraded", "offline_stale", "conflict", "quarantined"]
+        },
+        "authoritative_backend": {
+          "enum": ["origin", "postgres"]
+        },
+        "served_by": {
+          "enum": ["postgres", "redis", "elasticsearch", "local_snapshot"]
+        },
+        "fallback": { "$ref": "#/$defs/fallback" },
+        "lag_events": { "type": "integer", "minimum": 0 },
+        "unavailable_dependencies": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

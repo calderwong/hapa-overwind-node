@@ -1,0 +1,37 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Hapa Overwind Card Ingress", "version": "1.0.0"},
+  "servers": [{"url": "http://127.0.0.1:8788"}],
+  "paths": {
+    "/v1/cards/events": {
+      "post": {
+        "summary": "Append one immutable Universal Hapa Card event",
+        "security": [{"bearerAuth": []}],
+        "parameters": [{"$ref": "#/components/parameters/OriginNode"}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"oneOf": [{"$ref": "hapa-card-event.schema.json"}, {"type": "object", "required": ["event"], "properties": {"event": {"$ref": "hapa-card-event.schema.json"}}}]}}}},
+        "responses": {
+          "201": {"description": "Event and acknowledgement committed"},
+          "200": {"description": "Idempotent duplicate acknowledged"},
+          "403": {"description": "Authenticated origin mismatch"},
+          "409": {"description": "Gap, stale revision, digest, alias, or relationship conflict"},
+          "422": {"description": "Poison event quarantined"}
+        }
+      }
+    },
+    "/v1/cards/events/batch": {
+      "post": {
+        "summary": "Append independently committed Card events after per-origin sequence ordering",
+        "security": [{"bearerAuth": []}],
+        "parameters": [{"$ref": "#/components/parameters/OriginNode"}],
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"type": "object", "required": ["events"], "properties": {"events": {"type": "array", "items": {"$ref": "hapa-card-event.schema.json"}}}}}}},
+        "responses": {"200": {"description": "All events accepted or deduplicated"}, "207": {"description": "Partial result; poison/conflict events do not block independent streams"}}
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"bearerAuth": {"type": "http", "scheme": "bearer"}},
+    "parameters": {
+      "OriginNode": {"name": "X-Hapa-Origin-Node", "in": "header", "required": true, "schema": {"type": "string"}, "description": "Comma-separated origin nodes authorized by the authenticated local producer."}
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "hapa.card.subscriber-read-envelope.v1",
+  "card": {
+    "card_id": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8:ZXhhbXBsZS0wMDE",
+    "revision": 7,
+    "title": "Subscriber Truth Example",
+    "content_digest": "sha256:934c11c9f927fe6270a31fa561558944504dc12f96ea1374508a93464f9c9a86"
+  },
+  "consistency": {
+    "as_of": "2026-07-10T23:30:00Z",
+    "origin_watermark": {
+      "origin_node": "hapa-dev-proto",
+      "sequence": 1052,
+      "event_id": "evt_devproto_1052",
+      "recorded_at": "2026-07-10T23:29:59Z"
+    },
+    "projection_watermark": {
+      "sequence": 88421,
+      "event_id": "owevt_88421",
+      "recorded_at": "2026-07-10T23:30:00Z"
+    },
+    "state": "consistent",
+    "authoritative_backend": "postgres",
+    "served_by": "redis",
+    "fallback": {
+      "used": false,
+      "mode": "none",
+      "reason": null,
+      "max_age_seconds": null
+    },
+    "lag_events": 0,
+    "unavailable_dependencies": []
+  }
+}

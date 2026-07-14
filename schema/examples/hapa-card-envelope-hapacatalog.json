@@ -1,0 +1,54 @@
+{
+  "schema": "hapa.card.envelope.v1",
+  "card_id": "hapa-card:v1:aGFwYS1jYXRhbG9nLW5vZGU:Y2FyZC0wMDE",
+  "identity": {
+    "global_id": "hapa-card:v1:aGFwYS1jYXRhbG9nLW5vZGU:Y2FyZC0wMDE",
+    "origin_node": "hapa-catalog-node",
+    "origin_local_id": "card-001",
+    "aliases": [
+      "hapa-native:v1:aGFwYS1jYXRhbG9nLW5vZGU:Y2FyZC0wMDE",
+      "legacy:hapacatalog:card-001"
+    ]
+  },
+  "card_type": "hapacatalog_card",
+  "title": "Synthetic hapacatalog Card",
+  "summary": "Cross-node contract fixture with no private source data.",
+  "owner": "fixture-owner",
+  "actor": "fixture-generator",
+  "truth": {
+    "state": "origin-acknowledged",
+    "record_owner": "hapa-catalog-node"
+  },
+  "visibility": "fleet",
+  "revision": {
+    "number": 1,
+    "event_id": "evt-hapacatalog-001"
+  },
+  "provenance": {
+    "created_by_node": "hapa-catalog-node",
+    "source_schema": "hapacatalog.product-card.v1",
+    "source_ref": "fixture://hapacatalog/card-001"
+  },
+  "timestamps": {
+    "origin_created_at": "2026-07-11T00:00:00Z",
+    "origin_updated_at": "2026-07-11T00:00:00Z",
+    "acknowledged_at": "2026-07-11T00:00:00Z"
+  },
+  "content": {
+    "authoritative": {
+      "sku": "card-001",
+      "cardRef": "catalog:synthetic",
+      "status": "draft"
+    },
+    "digest": "sha256:22cd23aa91bdc8108ebbc1a55ad4907c8521e1d4c67e0720c62e5e71ea5b1fbd"
+  },
+  "projections": {
+    "search": {
+      "title_sort": "synthetic hapacatalog card"
+    }
+  },
+  "derived": {
+    "fixture": true,
+    "origin_family": "hapacatalog"
+  }
+}

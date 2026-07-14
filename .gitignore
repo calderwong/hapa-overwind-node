@@ -1,0 +1,45 @@
+# secrets
+.env
+.node_token
+*.pem
+*.key
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# runtime data
+.data/
+data/
+logs/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# external service data
+postgres-data/
+elasticsearch-data/
+redis-data/
+dump.rdb
+appendonlydir/
+
+# generated media/cache
+media-cache/
+thumbnails/
+exports/
+*.mp4
+*.mov
+*.webm
+*.m4v
+*.wav
+*.mp3
+*.flac
+
+# macOS
+.DS_Store

@@ -1,0 +1,54 @@
+{
+  "schema": "hapa.card.envelope.v1",
+  "card_id": "hapa-card:v1:aGFwYS1sYW5jZS1ub2Rl:Y2FyZC0wMDE",
+  "identity": {
+    "global_id": "hapa-card:v1:aGFwYS1sYW5jZS1ub2Rl:Y2FyZC0wMDE",
+    "origin_node": "hapa-lance-node",
+    "origin_local_id": "card-001",
+    "aliases": [
+      "hapa-native:v1:aGFwYS1sYW5jZS1ub2Rl:Y2FyZC0wMDE",
+      "legacy:lance:card-001"
+    ]
+  },
+  "card_type": "lance_card",
+  "title": "Synthetic lance Card",
+  "summary": "Cross-node contract fixture with no private source data.",
+  "owner": "fixture-owner",
+  "actor": "fixture-generator",
+  "truth": {
+    "state": "origin-acknowledged",
+    "record_owner": "hapa-lance-node"
+  },
+  "visibility": "fleet",
+  "revision": {
+    "number": 1,
+    "event_id": "evt-lance-001"
+  },
+  "provenance": {
+    "created_by_node": "hapa-lance-node",
+    "source_schema": "lance.card.v1",
+    "source_ref": "fixture://lance/card-001"
+  },
+  "timestamps": {
+    "origin_created_at": "2026-07-11T00:00:00Z",
+    "origin_updated_at": "2026-07-11T00:00:00Z",
+    "acknowledged_at": "2026-07-11T00:00:00Z"
+  },
+  "content": {
+    "authoritative": {
+      "id": "card-001",
+      "kind": "dataset",
+      "front": "Vector retrieval"
+    },
+    "digest": "sha256:d1a4a449dbe9c1ebeda7d4f36beecd5ba902df0c78b4e526219b86345ccdfdb3"
+  },
+  "projections": {
+    "search": {
+      "title_sort": "synthetic lance card"
+    }
+  },
+  "derived": {
+    "fixture": true,
+    "origin_family": "lance"
+  }
+}

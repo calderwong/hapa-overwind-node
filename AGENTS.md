@@ -1,0 +1,69 @@
+# AGENTS.md
+
+## Repo role
+
+`hapa-overwind-node` is Hapa's released Universal Hapa Card Plane v1 subscriber-truth and serving node. Origin apps retain authoring custody and publish durable events; after Overwind acknowledges an event, Postgres is the subscriber read truth. Elasticsearch and Redis provide rebuildable search, hot-read, adjacency, invalidation, and delivery projections.
+
+## Source of truth
+
+- App-local SQLite/JSON/manifests/media paths remain authoritative for origin-owned authoring state until an event is durably acknowledged.
+- Acknowledged fleet state and durable subscriber history belong in Postgres under `schema/postgres.sql`.
+- This repo's stdlib JSON projection is a dev/smoke fallback, not canon.
+- Elasticsearch and Redis are rebuildable subscribers/caches, never durable lineage truth.
+- Architecture docs live in `/Users/calderwong/Desktop/hapa/docs/HAPA_OVERWIND_DATA_LAYER.md` and `docs/`.
+
+## Node identity and ownership
+
+- Canonical manifest: `hapa-node.json`.
+- Node ID and type: `hapa-overwind-node`.
+- Service contract: `hapa.overwind.service.v1`.
+- Subscriber-truth contract: `hapa.overwind.card-subscriber-truth.v1`.
+- Board: `hapa-app-hapa-overwind-node`.
+- Default endpoint: `http://127.0.0.1:8788`; non-health APIs require the node bearer token.
+
+## Safe edit boundaries
+
+- Do not write into Avatar Dashboard, Avatar Builder, Music Viz, Song Registry, or source app data directories.
+- Do not commit `.node_token`, `.env`, DB/data/cache dirs, Redis dumps, Elasticsearch data, Postgres volumes, generated media, or logs.
+- Keep services loopback-bound by default.
+- Use bearer auth for non-health API endpoints.
+- Keep CLI/API JSON stable enough for Hapa smoke reports.
+
+## Verification
+
+```bash
+python3 -m hapa_overwind health
+python3 -m hapa_overwind readiness
+python3 -m hapa_overwind capabilities
+python3 -m hapa_overwind sync --dry-run
+python3 -m hapa_overwind sync
+python3 -m hapa_overwind search "Blue systems architect"
+python3 -m hapa_overwind attach-pack avatar blue --preload
+python3 -m hapa_overwind smoke
+python3 tests/run_smoke.py
+python3 scripts/service_identity_smoke.py
+```
+
+Install or refresh the login service with `scripts/install_launch_agent.sh`. Diagnose launch configuration without starting a second listener with `scripts/launch_hapa_overwind.sh --doctor`.
+
+## Current MVP posture
+
+Native Postgres, Redis, and Elasticsearch are installed and are the active Overwind runtime. The Universal Card ledger, fleet adapters, cutovers, security, SLOs, disaster recovery, documentation parity, and golden gate are complete. The local JSON projection under `~/.hapa-overwind/projection.json` is development/smoke compatibility state and must never be treated as released Card truth.
+
+
+## New Application Build Gate
+
+Whenever an agent picks up, resumes, or receives a handoff for a new application build task, it MUST complete this gate before implementation:
+
+1. Re-read `$HAPA_FRONT_DOOR_ROOT/docs/HAPA_PROTOCOL_STANDARDS.md` on every pickup, resume, or handoff; a prior task review does not carry forward.
+2. Confirm the intended app root and repository boundary. Every new standalone app MUST be initialized as its own Git repository before implementation files are created. If the app intentionally belongs in a monorepo, verify that the app path is tracked by that repository before implementation; do not create an accidental nested repository.
+3. Inspect `git status --short --branch`, then establish or update the app README and `AGENTS.md` so Hapa standards remain visible inside the repository.
+4. Record the standards review and verified repository root in the task, handoff, session note, or append-only board evidence.
+
+
+## Completion Commit Protocol
+
+- Finish every implementation pass with the relevant verification gates.
+- Review the diff and keep credentials, runtime state, generated build output, and unrelated operator data out of Git.
+- Commit completed work before handoff unless the user explicitly asks for an uncommitted draft.
+- Use the repository's configured identity; never change global Git identity as part of a task.

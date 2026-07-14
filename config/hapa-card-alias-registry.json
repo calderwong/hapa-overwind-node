@@ -1,0 +1,112 @@
+{
+  "schema": "hapa.card.alias-registry.v1",
+  "description": "Synthetic contract registry. Durable aliases are persisted by the Card ledger task.",
+  "records": [
+    {
+      "card_id": "hapa-card:v1:aGFwYS1sYW5jZS1ub2Rl:Y2FyZC0wMDE",
+      "origin_node": "hapa-lance-node",
+      "origin_local_id": "card-001",
+      "aliases": [
+        "hapa-native:v1:aGFwYS1sYW5jZS1ub2Rl:Y2FyZC0wMDE",
+        "legacy:lance:card-001"
+      ],
+      "fixture": "schema/examples/hapa-card-envelope-lance.json"
+    },
+    {
+      "card_id": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8:Y2FyZC0wMDE",
+      "origin_node": "hapa-dev-proto",
+      "origin_local_id": "card-001",
+      "aliases": [
+        "hapa-native:v1:aGFwYS1kZXYtcHJvdG8:Y2FyZC0wMDE",
+        "legacy:dev-proto:card-001"
+      ],
+      "fixture": "schema/examples/hapa-card-envelope-dev-proto.json"
+    },
+    {
+      "card_id": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8tYXRsYXM:Y2FyZC0wMDE",
+      "origin_node": "hapa-dev-proto-atlas",
+      "origin_local_id": "card-001",
+      "aliases": [
+        "hapa-native:v1:aGFwYS1kZXYtcHJvdG8tYXRsYXM:Y2FyZC0wMDE",
+        "legacy:atlas:card-001"
+      ],
+      "fixture": "schema/examples/hapa-card-envelope-atlas.json"
+    },
+    {
+      "card_id": "hapa-card:v1:aGFwYS1hdmF0YXItYnVpbGRlcg:Y2FyZC0wMDE",
+      "origin_node": "hapa-avatar-builder",
+      "origin_local_id": "card-001",
+      "aliases": [
+        "hapa-native:v1:aGFwYS1hdmF0YXItYnVpbGRlcg:Y2FyZC0wMDE",
+        "legacy:avatar-builder:card-001"
+      ],
+      "fixture": "schema/examples/hapa-card-envelope-avatar-builder.json"
+    },
+    {
+      "card_id": "hapa-card:v1:aGFwYS1jYXRhbG9nLW5vZGU:Y2FyZC0wMDE",
+      "origin_node": "hapa-catalog-node",
+      "origin_local_id": "card-001",
+      "aliases": [
+        "hapa-native:v1:aGFwYS1jYXRhbG9nLW5vZGU:Y2FyZC0wMDE",
+        "legacy:hapacatalog:card-001"
+      ],
+      "fixture": "schema/examples/hapa-card-envelope-hapacatalog.json"
+    },
+    {
+      "card_id": "hapa-card:v1:aGFwYS1hbnZpbC1ub2Rl:Y2FyZC0wMDE",
+      "origin_node": "hapa-anvil-node",
+      "origin_local_id": "card-001",
+      "aliases": [
+        "hapa-native:v1:aGFwYS1hbnZpbC1ub2Rl:Y2FyZC0wMDE",
+        "legacy:anvil:card-001"
+      ],
+      "fixture": "schema/examples/hapa-card-envelope-anvil.json"
+    },
+    {
+      "card_id": "hapa-card:v1:aGFwYS1zZWNvbmQtYnJhaW4:Y2FyZC0wMDE",
+      "origin_node": "hapa-second-brain",
+      "origin_local_id": "card-001",
+      "aliases": [
+        "hapa-native:v1:aGFwYS1zZWNvbmQtYnJhaW4:Y2FyZC0wMDE",
+        "legacy:second-brain:card-001"
+      ],
+      "fixture": "schema/examples/hapa-card-envelope-second-brain.json"
+    },
+    {
+      "card_id": "hapa-card:v1:aGFwYS13b3JsZGJ1aWxkaW5nLXdpa2k:Y2FyZC0wMDE",
+      "origin_node": "hapa-worldbuilding-wiki",
+      "origin_local_id": "card-001",
+      "aliases": [
+        "hapa-native:v1:aGFwYS13b3JsZGJ1aWxkaW5nLXdpa2k:Y2FyZC0wMDE",
+        "legacy:wiki:card-001"
+      ],
+      "fixture": "schema/examples/hapa-card-envelope-wiki.json"
+    }
+  ],
+  "aliases": {
+    "hapa-card:v1:aGFwYS13b3JsZGJ1aWxkaW5nLXdpa2k:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS13b3JsZGJ1aWxkaW5nLXdpa2k:Y2FyZC0wMDE",
+    "hapa-card:v1:aGFwYS1hbnZpbC1ub2Rl:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1hbnZpbC1ub2Rl:Y2FyZC0wMDE",
+    "hapa-card:v1:aGFwYS1hdmF0YXItYnVpbGRlcg:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1hdmF0YXItYnVpbGRlcg:Y2FyZC0wMDE",
+    "hapa-card:v1:aGFwYS1jYXRhbG9nLW5vZGU:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1jYXRhbG9nLW5vZGU:Y2FyZC0wMDE",
+    "hapa-card:v1:aGFwYS1kZXYtcHJvdG8:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8:Y2FyZC0wMDE",
+    "hapa-card:v1:aGFwYS1kZXYtcHJvdG8tYXRsYXM:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8tYXRsYXM:Y2FyZC0wMDE",
+    "hapa-card:v1:aGFwYS1sYW5jZS1ub2Rl:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1sYW5jZS1ub2Rl:Y2FyZC0wMDE",
+    "hapa-card:v1:aGFwYS1zZWNvbmQtYnJhaW4:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1zZWNvbmQtYnJhaW4:Y2FyZC0wMDE",
+    "hapa-native:v1:aGFwYS13b3JsZGJ1aWxkaW5nLXdpa2k:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS13b3JsZGJ1aWxkaW5nLXdpa2k:Y2FyZC0wMDE",
+    "hapa-native:v1:aGFwYS1hbnZpbC1ub2Rl:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1hbnZpbC1ub2Rl:Y2FyZC0wMDE",
+    "hapa-native:v1:aGFwYS1hdmF0YXItYnVpbGRlcg:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1hdmF0YXItYnVpbGRlcg:Y2FyZC0wMDE",
+    "hapa-native:v1:aGFwYS1jYXRhbG9nLW5vZGU:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1jYXRhbG9nLW5vZGU:Y2FyZC0wMDE",
+    "hapa-native:v1:aGFwYS1kZXYtcHJvdG8:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8:Y2FyZC0wMDE",
+    "hapa-native:v1:aGFwYS1kZXYtcHJvdG8tYXRsYXM:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8tYXRsYXM:Y2FyZC0wMDE",
+    "hapa-native:v1:aGFwYS1sYW5jZS1ub2Rl:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1sYW5jZS1ub2Rl:Y2FyZC0wMDE",
+    "hapa-native:v1:aGFwYS1zZWNvbmQtYnJhaW4:Y2FyZC0wMDE": "hapa-card:v1:aGFwYS1zZWNvbmQtYnJhaW4:Y2FyZC0wMDE",
+    "legacy:anvil:card-001": "hapa-card:v1:aGFwYS1hbnZpbC1ub2Rl:Y2FyZC0wMDE",
+    "legacy:atlas:card-001": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8tYXRsYXM:Y2FyZC0wMDE",
+    "legacy:avatar-builder:card-001": "hapa-card:v1:aGFwYS1hdmF0YXItYnVpbGRlcg:Y2FyZC0wMDE",
+    "legacy:dev-proto:card-001": "hapa-card:v1:aGFwYS1kZXYtcHJvdG8:Y2FyZC0wMDE",
+    "legacy:hapacatalog:card-001": "hapa-card:v1:aGFwYS1jYXRhbG9nLW5vZGU:Y2FyZC0wMDE",
+    "legacy:lance:card-001": "hapa-card:v1:aGFwYS1sYW5jZS1ub2Rl:Y2FyZC0wMDE",
+    "legacy:second-brain:card-001": "hapa-card:v1:aGFwYS1zZWNvbmQtYnJhaW4:Y2FyZC0wMDE",
+    "legacy:wiki:card-001": "hapa-card:v1:aGFwYS13b3JsZGJ1aWxkaW5nLXdpa2k:Y2FyZC0wMDE"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "hapa.card.envelope.v1",
+  "card_id": "hapa-card:v1:aGFwYS1hdmF0YXItYnVpbGRlcg:Y2FyZC0wMDE",
+  "identity": {
+    "global_id": "hapa-card:v1:aGFwYS1hdmF0YXItYnVpbGRlcg:Y2FyZC0wMDE",
+    "origin_node": "hapa-avatar-builder",
+    "origin_local_id": "card-001",
+    "aliases": [
+      "hapa-native:v1:aGFwYS1hdmF0YXItYnVpbGRlcg:Y2FyZC0wMDE",
+      "legacy:avatar-builder:card-001"
+    ]
+  },
+  "card_type": "avatar-builder_card",
+  "title": "Synthetic avatar-builder Card",
+  "summary": "Cross-node contract fixture with no private source data.",
+  "owner": "fixture-owner",
+  "actor": "fixture-generator",
+  "truth": {
+    "state": "origin-acknowledged",
+    "record_owner": "hapa-avatar-builder"
+  },
+  "visibility": "fleet",
+  "revision": {
+    "number": 1,
+    "event_id": "evt-avatar-builder-001"
+  },
+  "provenance": {
+    "created_by_node": "hapa-avatar-builder",
+    "source_schema": "hapa.avatar.item-card.v2",
+    "source_ref": "fixture://avatar-builder/card-001"
+  },
+  "timestamps": {
+    "origin_created_at": "2026-07-11T00:00:00Z",
+    "origin_updated_at": "2026-07-11T00:00:00Z",
+    "acknowledged_at": "2026-07-11T00:00:00Z"
+  },
+  "content": {
+    "authoritative": {
+      "id": "card-001",
+      "slot": "identity",
+      "avatarId": "avatar-synthetic"
+    },
+    "digest": "sha256:1983537d34c7ecbcab929b63891a150840d9bda28cc1a9f6c6d597118330822a"
+  },
+  "projections": {
+    "search": {
+      "title_sort": "synthetic avatar-builder card"
+    }
+  },
+  "derived": {
+    "fixture": true,
+    "origin_family": "avatar-builder"
+  }
+}
