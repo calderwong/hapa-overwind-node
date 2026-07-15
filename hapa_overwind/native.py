@@ -29,10 +29,13 @@ CONTENT_INDEX = "hapa_second_brain_content_v1"
 PRODUCTIVITY_METRIC_INDEX = "hapa_productivity_metrics_v1"
 PRODUCTIVITY_SHAPE_INDEX = "hapa_productivity_metric_shapes_v1"
 WORD_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_'-]*")
+TOKEN_ESTIMATE_CHARS_PER_TOKEN = 4
+MIN_REASONABLE_METRIC_DATE = date(2000, 1, 1)
 DIRECT_TURN_METRIC_IDS = {
     "hapa_turns",
     "turn_user_words",
     "turn_ai_words",
+    "estimated_turn_tokens",
     "turns_per_time_period",
     "average_daily_turns_per_time_period",
 }
@@ -93,6 +96,17 @@ def _bulk(lines: List[str]) -> Dict[str, Any]:
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _estimated_text_tokens(value: Any) -> int:
+    """Return a transparent cross-provider text-token proxy.
+
+    Provider tokenizers and hidden context differ, so this deliberately uses
+    the common four-characters-per-token planning heuristic and rounds each
+    message upward. It is an estimate, not a billing record.
+    """
+    text = str(value or "")
+    return (len(text) + TOKEN_ESTIMATE_CHARS_PER_TOKEN - 1) // TOKEN_ESTIMATE_CHARS_PER_TOKEN if text else 0
 
 
 def _json_cell(value: Any, default: Any) -> str:
@@ -824,7 +838,13 @@ def _add_direct_aggregate(
 
 def _metric_event_date(value: Any) -> str | None:
     parsed = _parse_time(value)
-    return parsed.date().isoformat() if parsed else None
+    if not parsed:
+        return None
+    observed = parsed.date()
+    today = date.today()
+    if observed < MIN_REASONABLE_METRIC_DATE or observed > today + timedelta(days=1):
+        return today.isoformat()
+    return observed.isoformat()
 
 
 def _max_iso_timestamp(current: str | None, value: Any) -> str | None:
@@ -2084,6 +2104,9 @@ def sync_second_brain_turn_metrics(
         aggregates[("hapa_turns", event_day, platform)] += 1
         aggregates[("turn_user_words", event_day, platform)] += len(WORD_RE.findall(str(row["user_text"] or "")))
         aggregates[("turn_ai_words", event_day, model)] += len(WORD_RE.findall(str(row["assistant_text"] or "")))
+        aggregates[("estimated_turn_tokens", event_day, platform)] += (
+            _estimated_text_tokens(row["user_text"]) + _estimated_text_tokens(row["assistant_text"])
+        )
         aggregates[("turns_per_time_period", event_day, "total")] += 1
         aggregates[("average_daily_turns_per_time_period", event_day, "total")] += 1
         source_turns[str(row["turn_id"])] = (
@@ -2157,6 +2180,7 @@ def sync_second_brain_turn_metrics(
         "hapa_turns": ("Hapa Turns", "Turn Mining", "Model", "turn", "turns", "sum", "Count of canonical Second Brain Hapa turns by source platform."),
         "turn_user_words": ("Hapa Turn Word Count from Users", "Turn Mining", "Human", "turn_user_words", "words", "sum", "Word count of canonical user turn text by source platform."),
         "turn_ai_words": ("Hapa Turn Word Count responses from Hapa AIs", "Turn Mining", "Model", "turn_ai_words", "words", "sum", "Word count of canonical assistant turn text by model."),
+        "estimated_turn_tokens": ("Estimated Tokens (Text Proxy)", "Investment Proxy", "Model", "turn_token_estimate", "estimated tokens", "sum", "Estimated input plus output text tokens: each message character count divided by four and rounded up; excludes hidden reasoning, tools, cached context, and non-text inputs."),
         "turns_per_time_period": ("Hapa Turns / Time Period", "Turn Mining", "Model", "turn_period_count", "turns/period", "sum", "Daily canonical turn count; larger periods sum their daily buckets."),
         "average_daily_turns_per_time_period": ("Average Daily Turns / Time Period", "Turn Mining", "Model", "turn_period_daily_average", "turns/day", "average", "Daily canonical turn count; larger periods average their daily buckets."),
     }
@@ -2165,7 +2189,7 @@ def sync_second_brain_turn_metrics(
         "canonical_table": "ai_chat_turns",
         "cursor_strategy": "updated_at plus stable turn_id; full idempotent daily aggregate replacement until SQLite CDC is available",
         "watermark_fields": ["updated_at", "turn_id"],
-        "confidence": "1.0 for canonical counts and text-derived word counts",
+        "confidence": "1.0 for canonical counts and text-derived word counts; 0.7 planning confidence for the four-characters-per-token proxy",
         "redaction_boundary": "Raw user_text and assistant_text remain in Second Brain; Overwind stores aggregate counts only.",
         "mirror_table": "hapa_second_brain_turns",
         "supersedes": ["hapa-productivity-dashboard-csv"],
@@ -2188,6 +2212,7 @@ def sync_second_brain_turn_metrics(
     catalog_rows = []
     definition_rows = []
     for metric_id, (label, group, persona, entity, unit, operation, description) in metric_specs.items():
+        confidence = "estimated_0.7" if metric_id == "estimated_turn_tokens" else "canonical_source"
         catalog_rows.append(
             (
                 metric_id, label, group, persona, entity, unit, operation, "time_series",
@@ -2201,7 +2226,7 @@ def sync_second_brain_turn_metrics(
             (
                 f"{metric_id}-v2-direct", metric_id, "v2-direct", operation, description,
                 None, None, "daily_source_aggregate", "running_total" if operation == "sum" else "point_in_time",
-                None, "canonical_source", json.dumps(source_declaration, separators=(",", ":")),
+                None, confidence, json.dumps(source_declaration, separators=(",", ":")),
                 "true", None, None,
             )
         )
@@ -2213,6 +2238,7 @@ def sync_second_brain_turn_metrics(
     for (metric_id, observed_date, segment), value in sorted(aggregates.items(), key=lambda item: (item[0][0], item[0][2], item[0][1])):
         spec = metric_specs[metric_id]
         operation = spec[5]
+        confidence = "0.7" if metric_id == "estimated_turn_tokens" else "1.0"
         day = date.fromisoformat(observed_date)
         week_start = (day - timedelta(days=day.weekday())).isoformat()
         month_start = day.replace(day=1).isoformat()
@@ -2233,8 +2259,9 @@ def sync_second_brain_turn_metrics(
                 metric_id, bucket_id, observed_date, "day", observed_date, week_start, month_start,
                 day.year, spec[2], spec[3], None if segment == "total" else segment, segment,
                 str(value), str(cumulative_value), spec[4], operation, source_id,
-                f"aggregate:{observed_date}:{segment}", "1.0", "Canonical direct source aggregate.",
-                json.dumps({"adapter": adapter_name, "raw_text_persisted": False}, separators=(",", ":")),
+                f"aggregate:{observed_date}:{segment}", confidence,
+                "Four-characters-per-token text estimate; not provider billing usage." if metric_id == "estimated_turn_tokens" else "Canonical direct source aggregate.",
+                json.dumps({"adapter": adapter_name, "raw_text_persisted": False, "estimated": metric_id == "estimated_turn_tokens"}, separators=(",", ":")),
                 f"{observed_date}T00:00:00Z",
             )
         )

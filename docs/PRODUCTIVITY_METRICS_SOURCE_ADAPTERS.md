@@ -10,17 +10,22 @@ facts before it can replace a snapshot series.
 - Canonical source: Second Brain SQLite, table `ai_chat_turns`.
 - Overwind mirror: Postgres table `hapa_second_brain_turns`.
 - Metrics: `hapa_turns`, `turn_user_words`, `turn_ai_words`,
-  `turns_per_time_period`, and `average_daily_turns_per_time_period`.
+  `estimated_turn_tokens`, `turns_per_time_period`, and
+  `average_daily_turns_per_time_period`.
 - Cursor: `updated_at` plus stable `turn_id`; current v1 performs an idempotent
   full daily-aggregate replacement while the source remains SQLite.
-- Confidence: 1.0 for source counts and deterministic text word counts.
+- Confidence: 1.0 for source counts and deterministic text word counts. The
+  token proxy is confidence 0.7: input and output text are each estimated at
+  four characters per token and rounded up per message. It excludes hidden
+  reasoning, tool payloads, cached context, images/audio, and provider-specific
+  tokenization, so it must not be presented as billed usage.
 - Redaction: raw `user_text` and `assistant_text` never enter the metrics tables,
   Elasticsearch metrics indexes, Redis packets, exports, or dashboard bundles.
 - Reconciliation: every source/mirror turn ID is compared along with thread,
   platform, turn index, model, started, completed, and updated fields. Counts,
   samples, completeness, and status are stored in
   `hapa_metric_reconciliation_runs` and `hapa_metric_freshness`.
-- Compatibility replacement: direct facts supersede the five matching facts
+- Compatibility replacement: direct facts supersede the six matching facts
   from `hapa-productivity-dashboard-csv` so API totals have one owner.
 
 ## Indexed Filesystem Roots
