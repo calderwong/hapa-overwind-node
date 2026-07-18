@@ -11,6 +11,24 @@
 - Canonical guidance: `$HAPA_FRONT_DOOR_ROOT/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md` ([public copy](https://github.com/calderwong/hapa/blob/main/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md)).
 <!-- HAPA_ECOSYSTEM_AGENT_CONTEXT_END -->
 
+## Capability orientation for agents
+
+- **Paint/shared substrate:** acknowledged Card history, indexed retrieval, hot
+  views, subscriptions, and explicit consistency/repair evidence.
+- **Jump-off rule:** read acknowledged state from Postgres-backed contracts and
+  treat Redis/Elasticsearch as rebuildable projections. Preserve origin IDs,
+  sequences, receipts, and custody in every adapter.
+- **Current claim:** Universal Hapa Card Plane v1 is released only for the
+  bounded surfaces and evidence named in the release record. Generic non-Card
+  write-through and continuous capture remain pending; the wider ecosystem is
+  still prototype-stage.
+- **Ownership:** origin apps retain authoring/private data. Overwind owns the
+  acknowledged subscriber ledger, not semantic authorship, canon, source
+  media, or permission to revise an origin record.
+- **Failure language:** local, queued, projected, acknowledged, stale, and
+  unavailable are distinct states. Never promote a successful fallback or
+  cache read into durable acknowledgement.
+
 ## Repo role
 
 `hapa-overwind-node` is Hapa's released Universal Hapa Card Plane v1 subscriber-truth and serving node. Origin apps retain authoring custody and publish durable events; after Overwind acknowledges an event, Postgres is the subscriber read truth. Elasticsearch and Redis provide rebuildable search, hot-read, adjacency, invalidation, and delivery projections.
@@ -60,6 +78,13 @@ Install or refresh the login service with `scripts/install_launch_agent.sh`. Dia
 ## Current MVP posture
 
 Native Postgres, Redis, and Elasticsearch are installed and are the active Overwind runtime. The Universal Card ledger, fleet adapters, cutovers, security, SLOs, disaster recovery, documentation parity, and golden gate are complete. The local JSON projection under `~/.hapa-overwind/projection.json` is development/smoke compatibility state and must never be treated as released Card truth.
+
+The 37/37 regression in the release record is dated release evidence. On
+2026-07-18 the standalone smoke and service identity checks were green, while
+the live fleet suite reported 33/37 because Card populations and registry
+contracts had drifted, Second Brain had pending source events, and Redis did
+not match the Postgres head set. Report and reconcile current fleet drift; do
+not silently restate the historical golden result as current runtime health.
 
 
 ## New Application Build Gate

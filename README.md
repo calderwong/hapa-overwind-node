@@ -10,6 +10,27 @@ Use Hapa as an artist kit. Apps and nodes are work surfaces or specialized paint
 Calder welcomes **for-profit and nonprofit teams and organizations** to suggest a clearly attributed ecosystem presence, service integration, public-interest pilot, connector, Card/Deck, agent route, or future decentralized-commerce experiment. This is an open invitation to explore, not a promise of partnership, acceptance, compatibility, decentralization, funding, commerce capability, or commercial outcome. Canonical guidance: `$HAPA_FRONT_DOOR_ROOT/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md` ([public copy](https://github.com/calderwong/hapa/blob/main/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md)).
 <!-- HAPA_ECOSYSTEM_CONTEXT_END -->
 
+## Place in the Hapa artist kit
+
+Overwind is the drying rack, catalog, and delivery layer for Cards after their
+origin app has authored them. It lets other apps and agents build from
+acknowledged history, searchable projections, hot views, and explicit
+consistency metadata without taking authoring custody away from the origin.
+
+| Question | Truthful answer |
+| --- | --- |
+| Best jump-off point for | Durable acknowledged Card history, fleet-wide Card reads, lineage, search/facets, subscriptions, hot attach packs, and projection repair. |
+| Inputs it accepts | Authenticated, origin-identified immutable events and bounded mirrors from source-owning nodes. |
+| Records it owns | The acknowledged Postgres subscriber ledger and receipts. Redis and Elasticsearch remain rebuildable serving projections. |
+| What origins retain | Native authoring records, private source payloads, media custody, semantic decisions, and authority to create or revise their own entities. |
+| Neighboring Hapa capabilities | Avatar Builder and other origins publish events; Second Brain supplies bounded mirrors; apps and agents consume reads/streams; Anvil remains standards/forge authority. |
+
+**Current state:** Universal Hapa Card Plane v1 is a bounded released surface
+with the evidence named below. That release does not make all Overwind
+capabilities—or Hapa generally—production-ready. Generic non-Card
+entity/media write-through and continuous low-latency source capture remain
+pending as documented under Current limitations.
+
 Universal Hapa Card Plane v1 was released on 2026-07-11 after the five-origin, ten-subscriber golden gate and complete 37/37 regression passed. See `docs/UNIVERSAL_HAPA_CARD_PLANE_V1_RELEASE.md`.
 
 Local Hapa subscriber-truth, retrieval, and realtime delivery node.
@@ -172,6 +193,7 @@ Current endpoints:
 
 ## Current limitations
 
+- **Verification snapshot (2026-07-18):** health, readiness, capabilities, the standalone `python3 -m hapa_overwind smoke`, and service identity are green. The live fleet regression currently reports 33/37: Avatar Builder population digests/counts have changed since the checked census; fleet origin/reconciliation replay is not idempotent while Second Brain has pending source events and Redis is empty; and three registry subscriber-truth declarations are missing. The 37/37 result cited in the release record remains the dated 2026-07-11 release evidence, not a claim that the changing fleet is drift-free today.
 - The Python MVP does not require third-party packages.
 - The local JSON projection is a dev fallback, not the final Postgres layer.
 - Postgres/Elasticsearch/Redis status endpoints check native services live.
@@ -238,3 +260,12 @@ Current endpoints:
 - `docs/PRODUCTIVITY_METRICS_WAREHOUSE.md`
 - `docs/PRODUCTIVITY_METRICS_SOURCE_ADAPTERS.md`
 - `docs/PRODUCTIVITY_METRICS_SCHEDULER.md`
+
+## Publication and license boundary
+
+The Hapa Overwind service, contracts, and integration layer are attributed to
+Hapa.ai / Calder Wong unless a file says otherwise. Postgres, Redis,
+Elasticsearch, and other dependencies remain independent upstream projects
+under their own licenses. No repository-wide license grant is currently
+declared; public visibility does not promise hosted infrastructure, operational
+support, or permission to republish source-node data.
