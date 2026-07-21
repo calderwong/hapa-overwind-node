@@ -366,7 +366,7 @@ class Handler(BaseHTTPRequestHandler):
                     "updated_to": query.get("updated_to", [""])[0], "parent_id": query.get("parent_id", [""])[0],
                     "ancestor_id": query.get("ancestor_id", [""])[0],
                 }
-                self.write_json(self.authorize_card_search(search_cards_authoritative(query.get("q", [""])[0], filters, query.get("sort", ["-updated_at,card_id"])[0], int(query.get("limit", ["25"])[0]), query.get("cursor", [""])[0])))
+                self.write_json(self.authorize_card_search(search_cards_authoritative(query.get("q", [""])[0], filters, query.get("sort", ["-updated_at,card_id"])[0], int(query.get("limit", ["25"])[0]), query.get("cursor", [""])[0], authorization=self.card_search_authorization())))
             except (ValueError, CardLedgerError) as exc:
                 self.write_json({"ok":False,"error":"invalid_card_query","message":str(exc)},status_code=400)
         elif path.startswith("/v1/cards/") and path.endswith("/history"):
@@ -603,11 +603,21 @@ class Handler(BaseHTTPRequestHandler):
     def card_allowed(self,card:dict)->bool:
         visibility=str(card.get('visibility') or 'fleet');source=str(card.get('source') or '')
         claims=self.auth_claims();origins=set(claims.get('origins') or []);relay='relay' in claims.get('scopes',[]) and '*' in origins
+        if has_scope(claims,'read_all_cards'):return True
         if visibility in {'public','fleet'}:return True
         if visibility=='private':return (relay or source in origins) and has_scope(claims,'private')
         if visibility=='node':return relay or source in origins
         if visibility=='organization':return relay or has_scope(claims,'organization')
         return False
+
+    def card_search_authorization(self)->dict:
+        claims=self.auth_claims()
+        return {
+            'read_all':has_scope(claims,'read_all_cards'),
+            'origins':list(claims.get('origins') or []),
+            'private':has_scope(claims,'private'),
+            'organization':has_scope(claims,'organization'),
+        }
 
     def card_id_allowed(self,card_id:str)->bool:
         try:return self.card_allowed(get_universal_card(card_id).get('card') or {})

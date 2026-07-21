@@ -13,6 +13,8 @@ Overwind is loopback-first and deny-by-default. `/health` and `/ready` remain pu
 
 Node token files are mode `0600` under `~/.hapa-overwind/identities/`. `card-identities.json` stores only SHA-256 token digests and scoped claims. The shared local operator token remains a deliberate trusted relay for migrations and repairs; node applications prefer their own scoped token.
 
+The local Hapa Dev Proto operator workbench carries `read_all_cards` so its Card Library can inspect every acknowledged Card, including private local records, without receiving relay or cross-origin write authority. Search authorization is applied inside Elasticsearch/Postgres queries before totals, facets, and cursors are calculated; post-page filtering remains defense in depth only.
+
 ## Threats and controls
 
 - **Origin or actor impersonation:** authenticated token claims are intersected with `X-Hapa-Origin-Node`; actor claims are checked before ingress. The ledger still validates the event origin, sequence, expected revision, actor type, and digests.

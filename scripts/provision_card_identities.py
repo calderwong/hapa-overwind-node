@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT=Path.home()/'.hapa-overwind';TOKENS=ROOT/'identities';REGISTRY=ROOT/'card-identities.json'
 IDENTITIES={
- 'hapa-dev-proto':{'origins':['hapa-dev-proto'],'actors':['*'],'subscriber_ids':['hapa-dev-proto-atlas'],'scopes':['read','write','subscribe']},
+ 'hapa-dev-proto':{'origins':['hapa-dev-proto'],'actors':['*'],'subscriber_ids':['hapa-dev-proto-atlas'],'scopes':['read','write','subscribe','read_all_cards']},
  'hapa-avatar-builder':{'origins':['hapa-avatar-builder'],'actors':['*'],'scopes':['read','write','subscribe']},
  'hapa-catalog-node':{'origins':['hapa-catalog-node'],'actors':['*'],'scopes':['read','write','subscribe']},
  'hapa-lance-node':{'origins':['hapa-lance-node'],'actors':['*'],'scopes':['read','write','subscribe']},
