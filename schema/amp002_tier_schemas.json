@@ -1,0 +1,197 @@
+{
+  "ok": true,
+  "schema": "hapa.agent-mind.tier-schemas.v1",
+  "t0_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "hapa.agent-mind.t0-persona-anchor.v1",
+    "description": "Always-loaded persona anchor for an operational agent. Hard cap 2048 bytes serialized.",
+    "type": "object",
+    "required": [
+      "agent_id",
+      "name",
+      "role",
+      "objective",
+      "priorities",
+      "updated_at"
+    ],
+    "properties": {
+      "agent_id": {
+        "type": "string",
+        "pattern": "^agent:[a-z0-9-]+$"
+      },
+      "name": {
+        "type": "string"
+      },
+      "role": {
+        "type": "string"
+      },
+      "objective": {
+        "type": "string",
+        "maxLength": 400
+      },
+      "priorities": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 7
+      },
+      "conviction_stance": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "constraints": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 7
+      },
+      "join_keys": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "x-byte-cap": 2048
+  },
+  "t1_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "hapa.agent-mind.t1-ledger-entry.v1",
+    "description": "One compressed durable ledger entry. Rolling window cap 100KB per agent.",
+    "type": "object",
+    "required": [
+      "entry_id",
+      "agent_id",
+      "ts",
+      "kind",
+      "summary",
+      "source_refs"
+    ],
+    "properties": {
+      "entry_id": {
+        "type": "string"
+      },
+      "agent_id": {
+        "type": "string",
+        "pattern": "^agent:[a-z0-9-]+$"
+      },
+      "ts": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "kind": {
+        "enum": [
+          "decision",
+          "objective",
+          "completion",
+          "learning",
+          "conflict_resolution",
+          "commitment"
+        ]
+      },
+      "summary": {
+        "type": "string",
+        "maxLength": 600
+      },
+      "detail_ref": {
+        "type": "string",
+        "description": "T2 pointer (event id, card id, turn id, file path)"
+      },
+      "source_refs": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      },
+      "confidence": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "supersedes": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  },
+  "t2_contract": {
+    "schema": "hapa.agent-mind.t2-deepdive-contract.v1",
+    "description": "Granular store stays in origin systems; T2 hooks are pointers, never copies.",
+    "hook_format": {
+      "type": "object",
+      "required": [
+        "hook_id",
+        "store",
+        "locator",
+        "tier_hint"
+      ],
+      "properties": {
+        "hook_id": {
+          "type": "string"
+        },
+        "store": {
+          "enum": [
+            "second_brain_ledger",
+            "overwind_card_plane",
+            "overwind_turns",
+            "hermes_sessions",
+            "kanban_event_log",
+            "file"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "description": "id, URL, or path resolvable by the named store"
+        },
+        "tier_hint": {
+          "enum": [
+            "t1_detail",
+            "raw"
+          ]
+        },
+        "expires": {
+          "type": [
+            "string",
+            "null",
+            "boolean"
+          ]
+        }
+      }
+    },
+    "retrieval_rule": "Load T0 always; load T1 window on boot; resolve T2 hooks only when a task cites them."
+  },
+  "t0_example": {
+    "agent_id": "agent:conviction",
+    "name": "Conviction",
+    "role": "Resolve possibility into objectives, priority, committed action",
+    "objective": "Complete Agent Mind Parity Waves 1-8; keep State Triangle edges live and verified",
+    "priorities": [
+      "verified completion over claimed completion",
+      "hot-path reads via Overwind",
+      "non-destructive sync"
+    ],
+    "conviction_stance": "Decisive but updateable; expose the reason for every priority",
+    "constraints": [
+      "no destructive writes without approval",
+      "SB owns ledger",
+      "Builder owns lore"
+    ],
+    "join_keys": {
+      "hermes": "conviction",
+      "second_brain": "agent_profile:ba74b991ad58ec99",
+      "builder": "conviction"
+    },
+    "updated_at": "2026-09-07T00:00:00Z"
+  },
+  "t0_example_bytes": 681,
+  "errors": []
+}
