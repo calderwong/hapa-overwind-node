@@ -1,0 +1,24 @@
+-- amp-110 repair: align hapa_agent_profiles with the SB origin shape.
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS label_norm TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS owner_actor_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS actor_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS primary_harness_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS provider TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS model_profile TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS description TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS role_summary TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS memory_policy_json TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS capabilities_json TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS skill_refs_json TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS config_refs_json TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS profile_links_json TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS evidence_json TEXT NOT NULL DEFAULT '';
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS score DOUBLE PRECISION NOT NULL DEFAULT 0;
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS local_skill_count INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS master_skill_count INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE hapa_agent_profiles ADD COLUMN IF NOT EXISTS harness_count INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE hapa_agent_profiles ALTER COLUMN agent_kind SET DEFAULT '';
+ALTER TABLE hapa_agent_profiles DROP COLUMN IF EXISTS model;
+ALTER TABLE hapa_agent_profiles DROP COLUMN IF EXISTS source;
+CREATE INDEX IF NOT EXISTS idx_hapa_agent_profiles_kind ON hapa_agent_profiles(agent_kind, status, score DESC);
+CREATE INDEX IF NOT EXISTS idx_hapa_agent_profiles_label ON hapa_agent_profiles(label_norm);
