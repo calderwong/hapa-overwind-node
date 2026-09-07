@@ -102,9 +102,25 @@ def _rows(path: Path, sql: str) -> list[Dict[str, Any]]:
     if not path.exists():
         return []
     uri = f"file:{path}?mode=ro"
-    with sqlite3.connect(uri, uri=True) as db:
+    try:
+        db = sqlite3.connect(uri, uri=True)
         db.row_factory = sqlite3.Row
         return [dict(row) for row in db.execute(sql)]
+    except sqlite3.OperationalError:
+        # Live writers hold -wal/-shm locks we may not own (e.g. Wisdom Studio
+        # runs under its own venv); plain ro fails at query time, so read a
+        # consistent snapshot as immutable.
+        db = sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True)
+        try:
+            db.row_factory = sqlite3.Row
+            return [dict(row) for row in db.execute(sql)]
+        finally:
+            db.close()
+    finally:
+        try:
+            db.close()
+        except Exception:  # noqa: BLE001
+            pass
 
 
 @dataclass(frozen=True)
