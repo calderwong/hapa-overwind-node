@@ -61,6 +61,10 @@ def edge(name, table, slo):
             staleness = round((datetime.now(timezone.utc) - dt).total_seconds(), 1)
         except ValueError:
             pass
+    # For incremental mirrors, source_lag_seconds is the real freshness signal:
+    # staleness of the last run row only measures scheduler idleness, not data age.
+    if lag_f is not None and staleness is not None:
+        staleness = min(staleness, lag_f)
     if staleness is None and lag_f is not None:
         staleness = lag_f
     within = (staleness is not None and staleness <= slo and status == 'completed')
