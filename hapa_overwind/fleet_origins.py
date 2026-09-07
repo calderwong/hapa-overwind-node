@@ -24,6 +24,7 @@ ANVIL_DB = Path(os.environ.get("HAPA_ANVIL_DB", "/Users/calderwong/Desktop/hapa-
 LORE_DB = Path(os.environ.get("HAPA_LORE_DB", "/Users/calderwong/Desktop/hapa-lore-node/data/lore/lore.db"))
 AGENT_REGISTRY_DB = Path(os.environ.get("HAPA_AGENT_REGISTRY_DB", "/Users/calderwong/Desktop/hapa-agent-registry-node/storage/agent_registry.db"))
 WIKI_ROOT = Path(os.environ.get("HAPA_WIKI_ROOT", "/Users/calderwong/Desktop/Hapa_Worldbuilding_Wiki"))
+WISDOM_STUDIO_DB = Path(os.environ.get("HAPA_WISDOM_STUDIO_DB", str(Path.home() / ".hapa-wisdom-studio" / "wisdom-studio.sqlite3")))
 
 PROFILES = {
     "hapa-anvil-node": {
@@ -49,6 +50,12 @@ PROFILES = {
         "events": ["card.created", "card.revised", "card.tombstoned"],
         "unsupported": ["comment", "relate"],
         "reason": "Agent notes are attributed private memory records, not a collaborative Card editing surface.",
+    },
+    "hapa-wisdom-studio": {
+        "mode": "read_only_snapshot_to_immutable_events",
+        "events": ["card.created", "card.revised", "card.tombstoned"],
+        "unsupported": ["comment", "relate"],
+        "reason": "Wisdom Studio owns cards/card_revisions with native revision numbers; Overwind observes them as immutable events without taking write ownership of the studio store.",
     },
     "hapa-worldbuilding-wiki": {
         "mode": "read_only_content_projection",
@@ -179,6 +186,22 @@ def load_second_brain_cards(path: Path = settings.DEFAULT_SECOND_BRAIN_DB) -> li
     return result
 
 
+def load_wisdom_studio_cards(path: Path = WISDOM_STUDIO_DB) -> list[SourceCard]:
+    result = []
+    for row in _rows(path, "SELECT * FROM cards ORDER BY id"):
+        authoritative = dict(row)
+        result.append(SourceCard(
+            local_id=f"studio-card/{row['id']}", card_type=f"studio_{row['kind']}",
+            title=str(row["name"]), summary=str(row.get("deck") or ""),
+            owner="hapa-wisdom-studio", actor="hapa-wisdom-studio",
+            authoritative=authoritative,
+            created_at=_timestamp(row["created_at"]), updated_at=_timestamp(row["updated_at"]),
+            source_schema="hapa.wisdom-studio.card-row.v1", source_ref=f"sqlite://hapa-wisdom-studio/cards/{row['id']}",
+            visibility="private",
+        ))
+    return result
+
+
 def load_agent_note_cards(path: Path = settings.DEFAULT_SECOND_BRAIN_DB) -> list[SourceCard]:
     result = []
     for row in _rows(path, "SELECT * FROM agent_notes ORDER BY note_id"):
@@ -276,6 +299,7 @@ def reconcile_all(root: Optional[Path] = None) -> Dict[str, Any]:
         reconcile_origin("hapa-lore-node", load_lore_cards(), output / "hapa-lore-node.sqlite3"),
         reconcile_origin("hapa-second-brain", load_second_brain_cards(), output / "hapa-second-brain.sqlite3"),
         reconcile_origin("hapa-second-brain-agent-notes", load_agent_note_cards(), output / "hapa-second-brain-agent-notes.sqlite3"),
+        reconcile_origin("hapa-wisdom-studio", load_wisdom_studio_cards(), output / "hapa-wisdom-studio.sqlite3"),
     ]
     read_only_profiles = {
         "hapa-worldbuilding-wiki": {**PROFILES["hapa-worldbuilding-wiki"], "available":WIKI_ROOT.exists()},
