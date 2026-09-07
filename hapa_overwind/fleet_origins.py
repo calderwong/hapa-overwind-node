@@ -329,7 +329,7 @@ def reconcile_all(root: Optional[Path] = None) -> Dict[str, Any]:
 def upload_all(base_url: str, token: str, root: Optional[Path] = None, batch_size: int = 50) -> Dict[str, Any]:
     output = root or (settings.DATA_DIR / "fleet-origins")
     reports = []
-    for origin_node in ("hapa-anvil-node", "hapa-lore-node", "hapa-second-brain", "hapa-second-brain-agent-notes"):
+    for origin_node in ("hapa-anvil-node", "hapa-lore-node", "hapa-second-brain", "hapa-second-brain-agent-notes", "hapa-wisdom-studio"):
         adapter = OriginCardAdapter(output / f"{origin_node}.sqlite3", origin_node)
         batches = acknowledged = 0
         try:
