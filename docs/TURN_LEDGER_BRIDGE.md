@@ -1,6 +1,6 @@
 # Turns Ledger owner bridge · initial local delivery
 
-This is a separate operator-local CLI surface, not a Card event, Second Brain mirror, accepted memory, or authenticated HTTP endpoint. The origin remains Hapa Turns Ledger. Postgres acknowledges immutable semantic records; Redis/Elasticsearch and recurring bulk delivery are not implemented by this adapter yet.
+This is a separate operator-local CLI surface, not a Card event, Second Brain mirror, accepted memory, or authenticated HTTP endpoint. The origin remains Hapa Turns Ledger. Postgres acknowledges immutable semantic records; dedicated Redis/Elasticsearch projections are rebuildable, not durable authority. Recurring delivery and HTTP integration remain open.
 
 Run from this repository:
 
@@ -9,9 +9,18 @@ python3 -m hapa_overwind.turn_ledger_bridge ingest --input /absolute/private/bat
 python3 -m hapa_overwind.turn_ledger_bridge ingest --input /absolute/private/batch.json --apply --receipt-output /absolute/private/receipt.json
 python3 -m hapa_overwind.turn_ledger_bridge verify --input /absolute/private/batch.json
 python3 -m hapa_overwind.turn_ledger_bridge search "archive"
+python3 -m hapa_overwind.turn_ledger_projection project --edition <semantic-edition> --max-seconds 180 --apply
+python3 -m hapa_overwind.turn_ledger_projection search "archive"
+python3 -m hapa_overwind.turn_ledger_projection hot <HTLS1-reference>
 ```
 
 Input files must be owner-only, non-symlink, at most2MB. Closed schema `hapa.turn-ledger.batch.v1`, fixed origin `hapa-turns-ledger`, sequential batches of1–100records. Each record retains HTLS1 reference, kind, proposed name/summary, member pointers, evidence result IDs and original projection actor/model/harness/Avatar attribution. No raw-message or Pilot-profile field exists. Summaries are still private derived text; this is not a public export. CLI access relies on the local operator/database boundary, not proof of an authenticated remote agent. Source evidence remains in the origin ledger; referenced children can be pending delivery.
+
+## Search and hot projections
+
+All8,899records of semantic8893d6c449d92ce46777a59457f37e0f were delivered by the origin and projected with exact readback on2026-09-24. Dedicated index `hapa_turn_ledger_v1` and keys `overwind:turn-ledger:<sha256(reference)>` preserve record hashes, origin references, attribution and Postgres receipt IDs. Elasticsearch search and a Redis Library hit were verified. Summaries stay private; neither endpoint is a public publication route.
+
+One exclusive local lock; at most100records per batch. One psql child or direct loopback socket request at a time, no shell/retries/background children; HTTP redirects/proxies disabled, request timeouts10seconds. Budget checked between batches, not a hard kill of an in-flight request. Only exact Elasticsearch `_mget` and Redis `MGET` matches produce append-only Postgres projection checkpoints. Partial failures leave acknowledged records intact. Resume uses the latest verified cursor for the frozen edition. `--rebuild` starts from the beginning to repair eviction/expiry; repeat it after an interrupted rebuild. Resumed completion reports historical checkpoints, not proof all caches remain present. Redis expires after86,400seconds. Recurring refresh, API/UI parity, stronger projection-run identity and authenticated remote ingress remain open.
 
 `schema/turn_ledger.sql` owns separate append-only batch/record tables. Transactions serialize this origin, reject gaps/forks and conflicting immutable references, and acknowledge only after successful commit. Exact repeats return the prior receipt. Postgres GIN text search is available independently of Elasticsearch. A receipt is durable storage evidence, not downstream consumption or reviewed truth.
 
