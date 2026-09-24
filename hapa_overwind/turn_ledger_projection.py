@@ -81,11 +81,16 @@ def key(ref):return hashlib.sha256(ref.encode()).hexdigest()
 def project_batch(docs):
     if not 1<=len(docs)<=100:raise ValueError('invalid_projection_batch')
     ids=[key(d['reference']) for d in docs]
-    lines=[]
-    for identity,doc in zip(ids,docs):lines.extend([canonical({'index':{'_index':INDEX,'_id':identity}}),canonical(doc)])
-    bulk=http('POST','/_bulk','\n'.join(lines)+'\n',True)
-    if bulk.get('errors') or len(bulk.get('items',[]))!=len(docs):raise ValueError('elasticsearch_bulk_incomplete')
     found=http('POST','/'+INDEX+'/_mget',{'ids':ids})
+    observed=[x.get('_source') if x.get('found') else None for x in found.get('docs',[])]
+    if observed!=docs:
+        lines=[]
+        for identity,doc in zip(ids,docs):lines.extend([canonical({'index':{'_index':INDEX,'_id':identity}}),canonical(doc)])
+        bulk=http('POST','/_bulk','\n'.join(lines)+'\n',True)
+        if bulk.get('errors') or len(bulk.get('items',[]))!=len(docs):
+            codes=sorted({item.get('index',{}).get('error',{}).get('type','unknown') for item in bulk.get('items',[]) if item.get('index',{}).get('error')})
+            raise ValueError('elasticsearch_projection_rejected:'+','.join(codes or ['incomplete']))
+        found=http('POST','/'+INDEX+'/_mget',{'ids':ids})
     if [x.get('_source') if x.get('found') else None for x in found.get('docs',[])]!=docs:raise ValueError('elasticsearch_readback_mismatch')
     keys=['overwind:turn-ledger:'+i for i in ids];values=[canonical(d) for d in docs]
     with socket.create_connection(('127.0.0.1',6379),timeout=10) as sock:
