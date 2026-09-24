@@ -193,6 +193,7 @@ Current endpoints:
 
 ## Current limitations
 
+- The separate [Turns Ledger bridge](docs/TURN_LEDGER_BRIDGE.md) now provides bounded operator-local semantic-record ingress, immutable Postgres receipts and Postgres text search. Initial archive-index delivery/replay/readback is verified. It is not a Card adapter or Second Brain mirror; full corpus delivery, HTTP integration and Redis/Elasticsearch projection remain pending.
 - **Verification snapshot (2026-07-18):** health, readiness, capabilities, the standalone `python3 -m hapa_overwind smoke`, and service identity are green. The live fleet regression currently reports 33/37: Avatar Builder population digests/counts have changed since the checked census; fleet origin/reconciliation replay is not idempotent while Second Brain has pending source events and Redis is empty; and three registry subscriber-truth declarations are missing. The 37/37 result cited in the release record remains the dated 2026-07-11 release evidence, not a claim that the changing fleet is drift-free today.
 - The Python MVP does not require third-party packages.
 - The local JSON projection is a dev fallback, not the final Postgres layer.
