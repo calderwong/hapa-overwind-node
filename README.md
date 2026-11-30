@@ -261,6 +261,10 @@ Current endpoints:
 - `docs/PRODUCTIVITY_METRICS_SOURCE_ADAPTERS.md`
 - `docs/PRODUCTIVITY_METRICS_SCHEDULER.md`
 
+## Turns Ledger
+
+See the [owner-local bridge and cache projection guide](docs/TURN_LEDGER_BRIDGE.md).
+
 ## Publication and license boundary
 
 The Hapa Overwind service, contracts, and integration layer are attributed to
