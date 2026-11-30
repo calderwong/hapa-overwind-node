@@ -26,3 +26,10 @@ Node token files are mode `0600` under `~/.hapa-overwind/identities/`. `card-ide
 ## Publication boundary
 
 Public/exportable search and metrics surfaces must not contain raw local paths, `file://` references, secrets, private Card bodies, prompts, notes, or source blobs. The full smoke checks metrics and Card publication candidates. Redis, Elasticsearch, Lance, fleet caches, and clients are separately inspected in `scripts/test_card_security.py`.
+
+## Search access
+
+The Card search handler passes authenticated scope to the search backend.
+Both supported backend paths apply the visibility scope before calculating
+page results and totals. The HTTP response still checks visibility before
+returning documents. Provisioning remains an operator function.

@@ -48,6 +48,32 @@ def _filter_clauses(filters:Mapping[str,Any])->list[Dict[str,Any]]:
  if filters.get('parent_id'):clauses.append({'term':{'parent_ids':filters['parent_id']}})
  if filters.get('ancestor_id'):clauses.append({'term':{'ancestor_ids':filters['ancestor_id']}})
  return clauses
+def _authorization_spec(value:Optional[Mapping[str,Any]])->Dict[str,Any]:
+ if value is None:return {'read_all':True,'origins':[],'private':True,'organization':True}
+ return {
+  'read_all':bool(value.get('read_all')),
+  'origins':sorted({str(item) for item in (value.get('origins') or []) if str(item)}),
+  'private':bool(value.get('private')),
+  'organization':bool(value.get('organization')),
+ }
+def _authorization_filter_clause(authorization:Mapping[str,Any])->Optional[Dict[str,Any]]:
+ if authorization.get('read_all'):return None
+ origins=list(authorization.get('origins') or [])
+ allowed=[{'terms':{'visibility':['public','fleet']}},{'bool':{'must_not':{'exists':{'field':'visibility'}}}}]
+ if origins:
+  allowed.append({'bool':{'must':[{'term':{'visibility':'node'}},{'terms':{'source':origins}}]}})
+  if authorization.get('private'):
+   allowed.append({'bool':{'must':[{'term':{'visibility':'private'}},{'terms':{'source':origins}}]}})
+ if authorization.get('organization'):allowed.append({'term':{'visibility':'organization'}})
+ return {'bool':{'should':allowed,'minimum_should_match':1}}
+def _authorization_allows(doc:Mapping[str,Any],authorization:Mapping[str,Any])->bool:
+ if authorization.get('read_all'):return True
+ visibility=str(doc.get('visibility') or 'fleet');source=str(doc.get('source') or '');origins=set(authorization.get('origins') or [])
+ if visibility in {'public','fleet'}:return True
+ if visibility=='node':return source in origins
+ if visibility=='private':return bool(authorization.get('private')) and source in origins
+ if visibility=='organization':return bool(authorization.get('organization'))
+ return False
 def _pg_documents()->list[Dict[str,Any]]:
  sql="""SELECT jsonb_build_object('card_id',h.card_id,'title',CASE WHEN coalesce(h.card_json->>'visibility',e.visibility)='private' THEN '[private Card]' ELSE h.title END,'summary',CASE WHEN coalesce(h.card_json->>'visibility',e.visibility)='private' THEN '' ELSE h.summary END,'card_type',coalesce(h.card_json->>'card_type','unknown'),
  'source',h.origin_node,'owner',coalesce(h.card_json->>'owner',''),'actor',coalesce(h.card_json->>'actor',''),'status',h.state,
@@ -62,8 +88,9 @@ def _pg_documents()->list[Dict[str,Any]]:
  'provenance',CASE WHEN coalesce(h.card_json->>'visibility',e.visibility)='private' THEN '{"redacted":true}'::jsonb ELSE coalesce(h.card_json->'provenance','{}'::jsonb) END)::text
  FROM hapa_card_heads h JOIN hapa_card_events e ON e.event_id=h.head_event_id ORDER BY h.card_id;"""
  return [json.loads(x) for x in _rows(sql)]
-def _matches(doc:Dict[str,Any],q:str,filters:Mapping[str,Any],watermark:int)->bool:
+def _matches(doc:Dict[str,Any],q:str,filters:Mapping[str,Any],watermark:int,authorization:Mapping[str,Any])->bool:
  if int(doc['ledger_position'])>watermark:return False
+ if not _authorization_allows(doc,authorization):return False
  if q and q.lower() not in ' '.join(str(doc.get(k,'')) for k in ('title','summary','card_id')).lower():return False
  pairs={'ids':'card_id','types':'card_type','sources':'source','owners':'owner','actors':'actor','statuses':'status'}
  for key,field in pairs.items():
@@ -78,8 +105,8 @@ def _matches(doc:Dict[str,Any],q:str,filters:Mapping[str,Any],watermark:int)->bo
  if filters.get('updated_from') and doc['updated_at']<filters['updated_from']:return False
  if filters.get('updated_to') and doc['updated_at']>filters['updated_to']:return False
  return True
-def _pg_search(q,filters,sorts,limit,after,watermark)->Dict[str,Any]:
- docs=[d for d in _pg_documents() if _matches(d,q,filters,watermark)]
+def _pg_search(q,filters,sorts,limit,after,watermark,authorization)->Dict[str,Any]:
+ docs=[d for d in _pg_documents() if _matches(d,q,filters,watermark,authorization)]
  for field,direction in reversed(sorts):docs.sort(key=lambda d:(d.get(field) is None,d.get(field)),reverse=direction=='desc')
  total=len(docs); facets={field:dict(Counter(str(d.get(field,'')) for d in docs)) for field in ('status','source','card_type')}
  if after:
@@ -87,15 +114,17 @@ def _pg_search(q,filters,sorts,limit,after,watermark)->Dict[str,Any]:
   for i,d in enumerate(docs):
    if tuple(d.get(field) for field,_ in sorts)==marker:docs=docs[i+1:];break
  page=docs[:limit]; return {'items':page,'total':total,'facets':facets,'sort_values':[page[-1].get(f) for f,_ in sorts] if page else None,'has_more':len(docs)>limit}
-def search_cards_authoritative(q:str='',filters:Optional[Mapping[str,Any]]=None,sort:str='-updated_at,card_id',limit:int=25,cursor:str='',force_backend:str='')->Dict[str,Any]:
- filters=dict(filters or {}); limit=max(1,min(int(limit),200)); sorts=_sort(sort); spec={'q':q,'filters':filters,'sort':sort}; digest=_query_digest(spec); state=_decode(cursor) if cursor else {}
+def search_cards_authoritative(q:str='',filters:Optional[Mapping[str,Any]]=None,sort:str='-updated_at,card_id',limit:int=25,cursor:str='',force_backend:str='',authorization:Optional[Mapping[str,Any]]=None)->Dict[str,Any]:
+ filters=dict(filters or {});authorization_spec=_authorization_spec(authorization);limit=max(1,min(int(limit),200));sorts=_sort(sort);spec={'q':q,'filters':filters,'sort':sort,'authorization':authorization_spec};digest=_query_digest(spec);state=_decode(cursor) if cursor else {}
  if state and state.get('query_digest')!=digest:raise ValueError('cursor query mismatch')
  watermarks=_watermarks(); wm=int(state.get('watermark') or watermarks['origin']); after=state.get('after'); backend='elasticsearch'; degraded=None; es_watermark=None
  try:
   if force_backend=='postgres':raise RuntimeError('forced_postgres_fallback')
   es_watermark=_es_projection_watermark()
   if es_watermark < int(watermarks['origin']):raise RuntimeError(f'elasticsearch_projection_stale:{es_watermark}<{watermarks["origin"]}')
-  clauses=_filter_clauses(filters)+[{'range':{'ledger_position':{'lte':wm}}}]; must=[{'multi_match':{'query':q,'fields':['title^3','summary','tags','card_id']}}] if q else [{'match_all':{}}]
+  clauses=_filter_clauses(filters)+[{'range':{'ledger_position':{'lte':wm}}}];authorization_clause=_authorization_filter_clause(authorization_spec)
+  if authorization_clause:clauses.append(authorization_clause)
+  must=[{'multi_match':{'query':q,'fields':['title^3','summary','tags','card_id']}}] if q else [{'match_all':{}}]
   es_sort=[{('title.exact' if f=='title' else f):{'order':d,'unmapped_type':'keyword' if f in {'title','card_id','source','card_type','status'} else 'long' if f in {'revision','ledger_position'} else 'date'}} for f,d in sorts]
   body={'size':limit+1,'query':{'bool':{'must':must,'filter':clauses}},'sort':es_sort,'track_total_hits':True,
    'aggs':{'status':{'terms':{'field':'status','size':100}},'source':{'terms':{'field':'source','size':200}},'card_type':{'terms':{'field':'card_type','size':200}},'tags':{'terms':{'field':'tags','size':500}}}}
@@ -103,7 +132,7 @@ def search_cards_authoritative(q:str='',filters:Optional[Mapping[str,Any]]=None,
   raw=_es('/hapa_cards_current/_search',body); all_hits=raw['hits']['hits']; hits=all_hits[:limit]; items=[h['_source'] for h in hits]
   result={'items':items,'total':raw['hits']['total']['value'],'facets':{k:{b['key']:b['doc_count'] for b in v['buckets']} for k,v in raw['aggregations'].items()},'sort_values':hits[-1]['sort'] if hits else None,'has_more':len(all_hits)>limit}
  except Exception as exc:
-  backend='postgres'; detail=str(exc); reason='elasticsearch_projection_stale' if detail.startswith('elasticsearch_projection_stale:') else 'elasticsearch_unavailable_or_bypassed'; degraded={'reason':reason,'detail':detail};result=_pg_search(q,filters,sorts,limit,after,wm)
+  backend='postgres';detail=str(exc);reason='elasticsearch_projection_stale' if detail.startswith('elasticsearch_projection_stale:') else 'elasticsearch_unavailable_or_bypassed';degraded={'reason':reason,'detail':detail};result=_pg_search(q,filters,sorts,limit,after,wm,authorization_spec)
  next_cursor=_cursor({'query_digest':digest,'watermark':wm,'after':result['sort_values']}) if result['has_more'] and result['sort_values'] else None
  projections=dict(watermarks['subscribers']); projections['elasticsearch_observed']=es_watermark
  return {'ok':True,'schema':'hapa.card.read-response.v1','items':result['items'],'count':len(result['items']),'total':result['total'],'facets':result['facets'],
