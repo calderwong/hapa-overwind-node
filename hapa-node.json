@@ -1,4 +1,7 @@
 {
+  "id": "hapa-overwind-node",
+  "name": "Hapa Overwind",
+  "intention": "Local Hapa subscriber-truth, retrieval, projection, and realtime delivery over-layer. Origin nodes retain authoring custody; acknowledged fleet state is held in the Overwind data plane and served through explicit consistency metadata.",
   "node_type": "hapa-overwind-node",
   "node_id": "hapa-overwind-node",
   "display_name": "Hapa Overwind",
