@@ -1,5 +1,7 @@
 # hapa-overwind-node
 
+[Interface coverage and verification](docs/FEATURE_PARITY.md)
+
 <!-- HAPA_ECOSYSTEM_CONTEXT_START -->
 ## Hapa ecosystem context
 
