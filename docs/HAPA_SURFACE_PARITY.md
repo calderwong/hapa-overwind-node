@@ -2,6 +2,13 @@
 
 This audit records the released Universal Hapa Card Plane v1. The four Card promises were promoted only after the golden gate and complete regression passed on 2026-07-11.
 
+## Operator ledger
+
+[Turns Ledger](TURN_LEDGER_BRIDGE.md) has a separate interface and independent
+release status. The CLI supports validation, ingestion, replay, search and
+projection. There is no corresponding HTTP, browser or agent endpoint in this
+edition. The following Card release covers different operations.
+
 ## Current service surfaces
 
 | Surface | Current status | Evidence and boundary |

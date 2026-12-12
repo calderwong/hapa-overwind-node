@@ -39,7 +39,7 @@
 - Acknowledged fleet state and durable subscriber history belong in Postgres under `schema/postgres.sql`.
 - This repo's stdlib JSON projection is a dev/smoke fallback, not canon.
 - Elasticsearch and Redis are rebuildable subscribers/caches, never durable lineage truth.
-- Architecture docs live in `/Users/calderwong/Desktop/hapa/docs/HAPA_OVERWIND_DATA_LAYER.md` and `docs/`.
+- Architecture docs live in `$HAPA_FRONT_DOOR_ROOT/docs/HAPA_OVERWIND_DATA_LAYER.md` and `docs/`.
 
 ## Node identity and ownership
 
@@ -60,6 +60,11 @@
 
 ## Verification
 
+Use the [ledger guide](docs/TURN_LEDGER_BRIDGE.md) for offline tests.
+The following commands are for an authorized deployment. Review source and
+destination settings before live tests, sync, preload or service installation.
+Keep the operator ledger private, including test reports from actual data.
+
 ```bash
 python3 -m hapa_overwind health
 python3 -m hapa_overwind readiness
@@ -77,7 +82,7 @@ Install or refresh the login service with `scripts/install_launch_agent.sh`. Dia
 
 ## Current MVP posture
 
-Native Postgres, Redis, and Elasticsearch are installed and are the active Overwind runtime. The Universal Card ledger, fleet adapters, cutovers, security, SLOs, disaster recovery, documentation parity, and golden gate are complete. The local JSON projection under `~/.hapa-overwind/projection.json` is development/smoke compatibility state and must never be treated as released Card truth.
+The native deployment uses Postgres, Redis and Elasticsearch. Verify the actual installation separately. The Universal Card ledger, fleet adapters, cutovers, security, SLOs, disaster recovery, documentation parity, and golden gate are complete. The local JSON projection under `~/.hapa-overwind/projection.json` is development/smoke compatibility state and must never be treated as released Card truth.
 
 The 37/37 regression in the release record is dated release evidence. On
 2026-07-18 the standalone smoke and service identity checks were green, while

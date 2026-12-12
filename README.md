@@ -44,7 +44,7 @@ Origin nodes keep authoring custody and publish durable events. Once Overwind ac
 - Second Brain content mirror: compact content items, content chunks, and wiki articles for broad Elasticsearch candidate retrieval.
 - Productivity Metrics warehouse: Postgres metric catalog/facts/definitions/freshness/export tables for the Hapa Productivity Metrics Dashboard, with Elasticsearch/Redis subscriber paths.
 
-Native Postgres, Redis, and Elasticsearch are installed and active. The stdlib JSON projection remains a development/smoke fallback while the universal Card ledger and origin adapters are completed.
+A live deployment needs Postgres, Redis and Elasticsearch. The JSON projection supports development and smoke checks only.
 
 ## Hapa node contract
 
@@ -52,10 +52,36 @@ The canonical node manifest is `hapa-node.json`. It identifies `hapa-overwind-no
 
 Operational ownership and safe editing rules are in `AGENTS.md`. The subscriber-truth boundary is ratified in `docs/UNIVERSAL_HAPA_CARD_SUBSCRIBER_TRUTH_ADR.md`.
 
-## Quick start
+## Start with a source check
+
+Read the [agent guide](AGENTS.md), [portable manifest](hapa-node.json),
+[parity matrix](docs/HAPA_SURFACE_PARITY.md) and
+[publication boundary](docs/PUBLICATION_BOUNDARY.md). The
+[Hapa front door](https://github.com/calderwong/hapa) explains how this node
+fits into the wider ecosystem.
+
+The [Turns Ledger bridge](docs/TURN_LEDGER_BRIDGE.md) accepts bounded batches
+of attributed records. Its offline tests use synthetic data. The command below
+does not start a service or contact another node.
 
 ```bash
-cd /Users/calderwong/Desktop/hapa-overwind-node
+python3 -m unittest discover -s tests -p 'test_turn_ledger*.py'
+```
+
+This public edition contains the operator CLI and schema for ledger records.
+Workstation-specific replication, memory synchronization, local grants and
+operational state remain with the owner. A checkout cannot establish which
+services are running, which records are current or who may read them.
+
+## Commands for an authorized deployment
+
+Choose individual commands for the configured owner. Review source paths and
+permissions first. Sync, import, preload and refresh commands write state.
+The install script changes the login service. Neither step is required for
+the source check above.
+
+```bash
+cd hapa-overwind-node
 python3 -m hapa_overwind health
 python3 -m hapa_overwind sync --dry-run
 python3 -m hapa_overwind sync
@@ -88,10 +114,10 @@ curl -fsS http://127.0.0.1:8788/health
 curl -fsS http://127.0.0.1:8788/ready
 ```
 
-Non-health endpoints require bearer auth. In dev, set a token:
+Use the configured bearer token for protected endpoints. Keep it outside source control.
 
 ```bash
-export HAPA_OVERWIND_TOKEN=dev-overwind-token
+: "${HAPA_OVERWIND_TOKEN:?Set the token for your authorized local node}"
 curl -fsS -H "Authorization: Bearer $HAPA_OVERWIND_TOKEN" http://127.0.0.1:8788/capabilities
 ```
 
@@ -103,17 +129,12 @@ scripts/install_launch_agent.sh
 python3 scripts/service_identity_smoke.py
 ```
 
-## Default source paths
+## Configure sources
 
-- Avatar Dashboard index: `/Users/calderwong/Desktop/hapa-avatar-dashboard/data/avatar-index.json`
-- Avatar Builder root: `/Users/calderwong/Documents/Codex/2026-06-10/files-mentioned-by-the-user-screenshot/outputs/hapa-avatar-builder`
-- Avatar Builder avatar store: `data/avatar-store.json`
-- Avatar Builder scene store: `data/scene-store.json`
-- Avatar Builder media: `data/media`
-- Avatar Agent contract: `/Users/calderwong/Documents/Codex/2026-05-25/can-you-grab-my-1-amazon/hapa_second_brain/hapa_avatar_agents/avatar-agent-contract.json`
-- Second Brain DB: `/Users/calderwong/Documents/Codex/2026-05-25/can-you-grab-my-1-amazon/hapa_second_brain/hapa_second_brain.db`
-
-Override with environment variables:
+Use only the intended local origin stores. Inspect [settings](hapa_overwind/settings.py)
+for workstation defaults and override them for your installation. In particular,
+confirm the Avatar Builder store and scene paths, media directory, and Second
+Brain database before scanning or syncing. Keep private locations out of commits.
 
 - `HAPA_AVATAR_DASHBOARD_INDEX`
 - `HAPA_AVATAR_BUILDER_ROOT`
@@ -183,9 +204,9 @@ the configured token.
 
 ## Native runtime
 
-Native Homebrew Postgres, Redis, Elasticsearch, and OpenJDK 17 are installed for Overwind. See `docs/NATIVE_RUNTIME.md`.
+See [native runtime](docs/NATIVE_RUNTIME.md) for the Homebrew setup with Postgres, Redis, Elasticsearch and OpenJDK 17.
 
-Current endpoints:
+Default loopback endpoints:
 
 - Postgres: `postgresql://127.0.0.1:5432/hapa_overwind`
 - Redis: `redis://127.0.0.1:6379/0`
@@ -197,7 +218,7 @@ Current endpoints:
 - The Python MVP does not require third-party packages.
 - The local JSON projection is a dev fallback, not the final Postgres layer.
 - Postgres/Elasticsearch/Redis status endpoints check native services live.
-- Postgres schema is applied. `python3 -m hapa_overwind native-sync` writes typed Second Brain Hapa Turns mirror tables plus content item, content chunk, and wiki article mirror tables; the Hapa Turns mirror deletes stale rows missing from the current Second Brain source set and records counts, insert/update/delete/no-op changes, duration, lag, and failed-row evidence in `hapa_second_brain_mirror_runs`. Universal Card event write-through is released; only the separate generic non-Card entity/media/outbox write-through remains pending.
+- After applying the Postgres schema, `python3 -m hapa_overwind native-sync` writes typed Second Brain Hapa Turns mirror tables plus content item, content chunk, and wiki article mirror tables; the Hapa Turns mirror deletes stale rows missing from the current Second Brain source set and records counts, insert/update/delete/no-op changes, duration, lag, and failed-row evidence in `hapa_second_brain_mirror_runs`. Universal Card event write-through is released; only the separate generic non-Card entity/media/outbox write-through remains pending.
 - Postgres productivity metrics schema is defined in `schema/postgres.sql`: `hapa_metric_catalog`, `hapa_metric_definitions`, `hapa_metric_time_buckets`, `hapa_metric_facts`, `hapa_metric_sources`, `hapa_metric_watermarks`, `hapa_metric_freshness`, `hapa_metric_reconciliation_runs`, `hapa_metric_exports`, and `hapa_metric_outbox`. Adapter/API write-through is tracked on the Overwind board under `ow-metrics-*`.
 - The current dashboard CSV compatibility source can be imported with `python3 -m hapa_overwind metrics-import`. `python3 -m hapa_overwind metrics-sync-sources` refreshes direct owners for Hapa Turns, AI spend, Second Brain registries, installed skill/capability manifests, Avatar Dashboard, productivity ratios, and the declared Postgres file index. These sources supersede their corresponding CSV facts.
 - The current dashboard refresh/import bridge can be run with `python3 -m hapa_overwind metrics-refresh`; it writes scheduler telemetry under `~/.hapa-overwind/metrics-refresh-runs/`. See `docs/PRODUCTIVITY_METRICS_SCHEDULER.md`.
@@ -229,7 +250,7 @@ Current endpoints:
 - `docs/CARD_CONVERGENCE_SLOS.md`
 - `docs/CARD_CHAOS_AND_LOAD_MATRIX.md`
 - `docs/CARD_BACKUP_RESTORE_DR.md`
-- Dev Proto producer contract: `/Users/calderwong/Desktop/hapa-dev-proto/docs/DEV_PROTO_OVERWIND_CARD_PRODUCER.md`
+- Dev Proto producer contract: `$HAPA_DEV_PROTO_ROOT/docs/DEV_PROTO_OVERWIND_CARD_PRODUCER.md`
 - `docs/UNIVERSAL_HAPA_CARD_OUTBOX_RELAY.md`
 - `docs/HAPA_SURFACE_PARITY.md`
 - `docs/HAPA_CARD_FLEET_CENSUS.md`
@@ -252,8 +273,8 @@ Current endpoints:
 - `config/hapa-card-alias-registry.json`
 - `schema/hapa-card-subscriber-read-envelope.schema.json`
 - `config/hapa-card-source-registry.json`
-- `/Users/calderwong/Desktop/hapa/docs/HAPA_OVERWIND_DATA_LAYER.md`
-- `/Users/calderwong/Desktop/hapa/docs/HAPA_OVERWIND_MVP_TEST_PLAN.md`
+- `$HAPA_FRONT_DOOR_ROOT/docs/HAPA_OVERWIND_DATA_LAYER.md`
+- `$HAPA_FRONT_DOOR_ROOT/docs/HAPA_OVERWIND_MVP_TEST_PLAN.md`
 - `schema/postgres.sql`
 - `docs/PUBLICATION_BOUNDARY.md`
 - `docs/SECOND_BRAIN_OVERWIND_LINEAGE_ARCHITECTURE.md`
