@@ -1,4 +1,7 @@
 {
+  "id": "hapa-overwind-node",
+  "name": "Hapa Overwind",
+  "intention": "Local Hapa subscriber-truth, retrieval, projection, and realtime delivery over-layer. Origin nodes retain authoring custody; acknowledged fleet state is held in the Overwind data plane and served through explicit consistency metadata.",
   "node_type": "hapa-overwind-node",
   "node_id": "hapa-overwind-node",
   "display_name": "Hapa Overwind",
@@ -9,14 +12,14 @@
   "auth_type": "loopback_bearer",
   "launch_config": {
     "command": "scripts/launch_hapa_overwind.sh",
-    "cwd": "/Users/calderwong/Desktop/hapa-overwind-node"
+    "cwd": "."
   },
   "runtime": {
-    "state_root": "${HAPA_OVERWIND_DATA_DIR:-/Users/calderwong/.hapa-overwind}",
-    "installed_code_root": "/Users/calderwong/Library/Application Support/HapaOverwind/runtime",
-    "token_file": "${HAPA_OVERWIND_TOKEN_FILE:-/Users/calderwong/.hapa-overwind/.node_token}",
+    "state_root": "${HAPA_OVERWIND_DATA_DIR:-$HOME/.hapa-overwind}",
+    "installed_code_root": "$HOME/Library/Application Support/HapaOverwind/runtime",
+    "token_file": "${HAPA_OVERWIND_TOKEN_FILE:-$HOME/.hapa-overwind/.node_token}",
     "bind_policy": "loopback_default",
-    "source_path": "/Users/calderwong/Desktop/hapa-overwind-node"
+    "source_path": "."
   },
   "endpoints": {
     "liveness": "/health",
