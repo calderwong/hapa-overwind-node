@@ -289,6 +289,7 @@ Default loopback endpoints:
 The Hapa Overwind service, contracts, and integration layer are attributed to
 Hapa.ai / Calder Wong unless a file says otherwise. Postgres, Redis,
 Elasticsearch, and other dependencies remain independent upstream projects
-under their own licenses. No repository-wide license grant is currently
-declared; public visibility does not promise hosted infrastructure, operational
-support, or permission to republish source-node data.
+under their own licenses. Public visibility does not promise hosted
+infrastructure, operational support, or permission to republish source-node data.
+
+[AGPL-3.0-or-later](LICENSE) with [additional terms](LICENSE-ADDITIONS.md): free to use, change and sell. Whoever passes on a changed version, or lets others use one over a network, gives them its source, and the line “Built on Hapa Overwind, from Hapa” stays. Who made it, what is in it from others and what is not given: [NOTICE.md](NOTICE.md). Why this license: [Licenses and credit](https://github.com/calderwong/hapa/blob/main/docs/LICENSING.md).
