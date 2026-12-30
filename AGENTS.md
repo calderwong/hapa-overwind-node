@@ -39,7 +39,7 @@
 - Acknowledged fleet state and durable subscriber history belong in Postgres under `schema/postgres.sql`.
 - This repo's stdlib JSON projection is a dev/smoke fallback, not canon.
 - Elasticsearch and Redis are rebuildable subscribers/caches, never durable lineage truth.
-- Architecture docs live in `/Users/calderwong/Desktop/hapa/docs/HAPA_OVERWIND_DATA_LAYER.md` and `docs/`.
+- Architecture docs live in `$HAPA_FRONT_DOOR_ROOT/docs/HAPA_OVERWIND_DATA_LAYER.md` and `docs/`.
 
 ## Node identity and ownership
 
@@ -60,6 +60,11 @@
 
 ## Verification
 
+Use the [ledger guide](docs/TURN_LEDGER_BRIDGE.md) for offline tests.
+The following commands are for an authorized deployment. Review source and
+destination settings before live tests, sync, preload or service installation.
+Keep the operator ledger private, including test reports from actual data.
+
 ```bash
 python3 -m hapa_overwind health
 python3 -m hapa_overwind readiness
@@ -77,7 +82,7 @@ Install or refresh the login service with `scripts/install_launch_agent.sh`. Dia
 
 ## Current MVP posture
 
-Native Postgres, Redis, and Elasticsearch are installed and are the active Overwind runtime. The Universal Card ledger, fleet adapters, cutovers, security, SLOs, disaster recovery, documentation parity, and golden gate are complete. The local JSON projection under `~/.hapa-overwind/projection.json` is development/smoke compatibility state and must never be treated as released Card truth.
+The native deployment uses Postgres, Redis and Elasticsearch. Verify the actual installation separately. The Universal Card ledger, fleet adapters, cutovers, security, SLOs, disaster recovery, documentation parity, and golden gate are complete. The local JSON projection under `~/.hapa-overwind/projection.json` is development/smoke compatibility state and must never be treated as released Card truth.
 
 The 37/37 regression in the release record is dated release evidence. On
 2026-07-18 the standalone smoke and service identity checks were green, while
@@ -103,3 +108,7 @@ Whenever an agent picks up, resumes, or receives a handoff for a new application
 - Review the diff and keep credentials, runtime state, generated build output, and unrelated operator data out of Git.
 - Commit completed work before handoff unless the user explicitly asks for an uncommitted draft.
 - Use the repository's configured identity; never change global Git identity as part of a task.
+
+## Code and documentation always sync — 2026-12-25
+
+Push what you commit, at once. Code and documentation always sync to this repository's home on GitHub, public or private, and nobody asks Calder about it. Data that a running copy made follows `.hapa/sync.json`; without a rule it stays. Keys never go. Never force. The rule: [Code, documentation and data](https://github.com/calderwong/hapa/blob/main/docs/CODE_DOCS_AND_DATA.md).
